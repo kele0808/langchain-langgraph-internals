@@ -1,0 +1,720 @@
+{
+  "lc01": [
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "Runnable.__or__",
+      "line": 736,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L711-L736"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "coerce_to_runnable",
+      "line": 6644,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L6632-L6656"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableSequence.__or__",
+      "line": 3386,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L3378-L3402"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableSequence.invoke",
+      "line": 3458,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L3454-L3487"
+    }
+  ],
+  "lc02": [
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableParallel.invoke",
+      "line": 4167,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L4163-L4220"
+    },
+    {
+      "path": "langchain_core/runnables/passthrough.py",
+      "name": "RunnablePassthrough.assign",
+      "line": 223,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/passthrough.py#L207-L223"
+    },
+    {
+      "path": "langchain_core/runnables/passthrough.py",
+      "name": "RunnableAssign._invoke",
+      "line": 491,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/passthrough.py#L484-L502"
+    }
+  ],
+  "lc03": [
+    {
+      "path": "langchain_core/prompts/base.py",
+      "name": "BasePromptTemplate._validate_input",
+      "line": 162,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/prompts/base.py#L161-L195"
+    },
+    {
+      "path": "langchain_core/prompts/chat.py",
+      "name": "BaseChatPromptTemplate.format_prompt",
+      "line": 736,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/prompts/chat.py#L728-L737"
+    },
+    {
+      "path": "langchain_core/prompts/chat.py",
+      "name": "ChatPromptTemplate.format_messages",
+      "line": 1188,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/prompts/chat.py#L1175-L1201"
+    },
+    {
+      "path": "langchain_core/prompts/chat.py",
+      "name": "MessagesPlaceholder.format_messages",
+      "line": 177,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/prompts/chat.py#L165-L191"
+    }
+  ],
+  "lc04": [
+    {
+      "path": "langchain_core/language_models/chat_models.py",
+      "name": "BaseChatModel.invoke",
+      "line": 576,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/chat_models.py#L568-L592"
+    },
+    {
+      "path": "langchain_core/language_models/chat_models.py",
+      "name": "BaseChatModel._convert_input",
+      "line": 553,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/chat_models.py#L552-L565"
+    },
+    {
+      "path": "langchain_core/language_models/chat_models.py",
+      "name": "BaseChatModel.generate_prompt",
+      "line": 2098,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/chat_models.py#L2091-L2099"
+    },
+    {
+      "path": "langchain_core/language_models/chat_models.py",
+      "name": "BaseChatModel._generate_with_cache",
+      "line": 2121,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/chat_models.py#L2114-L2283"
+    },
+    {
+      "path": "langchain_core/language_models/chat_models.py",
+      "name": "SimpleChatModel._generate",
+      "line": 2922,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/chat_models.py#L2915-L2925"
+    },
+    {
+      "path": "langchain_core/language_models/fake_chat_models.py",
+      "name": "FakeListChatModel._call",
+      "line": 85,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/fake_chat_models.py#L76-L92"
+    }
+  ],
+  "lc05": [
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableSequence._transform",
+      "line": 3795,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L3788-L3809"
+    },
+    {
+      "path": "langchain_core/language_models/fake_chat_models.py",
+      "name": "FakeListChatModel._stream",
+      "line": 102,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/language_models/fake_chat_models.py#L95-L121"
+    },
+    {
+      "path": "langchain_core/output_parsers/transform.py",
+      "name": "BaseTransformOutputParser._transform",
+      "line": 35,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/output_parsers/transform.py#L31-L39"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableLambda._transform",
+      "line": 5372,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L5365-L5417"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableGenerator.transform",
+      "line": 4661,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L4655-L4670"
+    }
+  ],
+  "lc06": [
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "Runnable.abatch_as_completed",
+      "line": 1225,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L1197-L1255"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "Runnable.abatch",
+      "line": 1160,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L1129-L1175"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableLambda.ainvoke",
+      "line": 5358,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L5341-L5363"
+    },
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "Runnable.batch",
+      "line": 1023,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L994-L1042"
+    }
+  ],
+  "lc07": [
+    {
+      "path": "langchain_core/runnables/base.py",
+      "name": "RunnableSequence.invoke",
+      "line": 3458,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/base.py#L3454-L3487"
+    },
+    {
+      "path": "langchain_core/runnables/config.py",
+      "name": "patch_config",
+      "line": 379,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/config.py#L357-L396"
+    },
+    {
+      "path": "langchain_core/runnables/retry.py",
+      "name": "RunnableRetry._invoke",
+      "line": 193,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/retry.py#L186-L202"
+    },
+    {
+      "path": "langchain_core/runnables/retry.py",
+      "name": "RunnableRetry._patch_config",
+      "line": 171,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/retry.py#L166-L173"
+    }
+  ],
+  "lc08": [
+    {
+      "path": "langchain_core/output_parsers/base.py",
+      "name": "BaseOutputParser.invoke",
+      "line": 210,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/output_parsers/base.py#L204-L224"
+    },
+    {
+      "path": "langchain_core/output_parsers/json.py",
+      "name": "JsonOutputParser.parse_result",
+      "line": 81,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/output_parsers/json.py#L62-L95"
+    },
+    {
+      "path": "langchain_core/output_parsers/pydantic.py",
+      "name": "PydanticOutputParser.parse_result",
+      "line": 77,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/output_parsers/pydantic.py#L57-L83"
+    },
+    {
+      "path": "langchain_core/output_parsers/pydantic.py",
+      "name": "PydanticOutputParser._parse_obj",
+      "line": 26,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/output_parsers/pydantic.py#L25-L37"
+    }
+  ],
+  "lc09": [
+    {
+      "path": "langchain_core/tools/convert.py",
+      "name": "tool",
+      "line": 270,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/tools/convert.py#L77-L404"
+    },
+    {
+      "path": "langchain_core/tools/structured.py",
+      "name": "StructuredTool.from_function",
+      "line": 250,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/tools/structured.py#L188-L307"
+    },
+    {
+      "path": "langchain_core/tools/base.py",
+      "name": "BaseTool.invoke",
+      "line": 764,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/tools/base.py#L758-L765"
+    },
+    {
+      "path": "langchain_core/tools/base.py",
+      "name": "BaseTool._parse_input",
+      "line": 797,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/tools/base.py#L779-L907"
+    },
+    {
+      "path": "langchain_core/tools/base.py",
+      "name": "_format_output",
+      "line": 1411,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/tools/base.py#L1391-L1427"
+    }
+  ],
+  "lc10": [
+    {
+      "path": "langchain_core/retrievers.py",
+      "name": "BaseRetriever.invoke",
+      "line": 199,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/retrievers.py#L179-L234"
+    },
+    {
+      "path": "langchain_core/retrievers.py",
+      "name": "BaseRetriever._get_relevant_documents",
+      "line": 301,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/retrievers.py#L298-L309"
+    },
+    {
+      "path": "langchain_core/runnables/passthrough.py",
+      "name": "RunnableAssign._invoke",
+      "line": 491,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/runnables/passthrough.py#L484-L502"
+    },
+    {
+      "path": "langchain_core/prompts/chat.py",
+      "name": "ChatPromptTemplate.format_messages",
+      "line": 1188,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/prompts/chat.py#L1175-L1201"
+    }
+  ],
+  "lc11": [
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent.model_node",
+      "line": 1543,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1541-L1570"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._execute_model_sync",
+      "line": 1522,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1514-L1539"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_pending_tool_call_sends",
+      "line": 2126,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L2100-L2131"
+    },
+    {
+      "path": "langgraph/prebuilt/tool_node.py",
+      "name": "ToolNode._execute_tool_sync",
+      "line": 983,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L964-L1063"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_make_tools_to_model_edge.tools_to_model",
+      "line": 2224,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L2223-L2253"
+    }
+  ],
+  "lc12": [
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_chain_model_call_handlers",
+      "line": 313,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L295-L384"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_chain_model_call_handlers.compose_two.composed",
+      "line": 356,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L351-L375"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent.model_node",
+      "line": 1543,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1541-L1570"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_add_middleware_edge",
+      "line": 2282,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L2258-L2310"
+    }
+  ],
+  "lc13": [
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._handle_model_output",
+      "line": 1278,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1267-L1369"
+    },
+    {
+      "path": "langchain/agents/structured_output.py",
+      "name": "OutputToolBinding.parse",
+      "line": 371,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/structured_output.py#L359-L371"
+    },
+    {
+      "path": "langchain/agents/structured_output.py",
+      "name": "_parse_with_schema",
+      "line": 96,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/structured_output.py#L79-L105"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_handle_structured_output_error",
+      "line": 668,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L660-L687"
+    }
+  ],
+  "lg01": [
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "_get_channel",
+      "line": 1871,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1867-L1890"
+    },
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "StateGraph.compile",
+      "line": 1244,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1181-L1414"
+    },
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "CompiledStateGraph.attach_node._get_updates",
+      "line": 1474,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1471-L1509"
+    },
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "CompiledStateGraph.attach_edge",
+      "line": 1569,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1568-L1592"
+    }
+  ],
+  "lg02": [
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "_is_field_binop",
+      "line": 1922,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1921-L1939"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "apply_writes",
+      "line": 255,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L233-L344"
+    },
+    {
+      "path": "langgraph/channels/last_value.py",
+      "name": "LastValue.update",
+      "line": 55,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/channels/last_value.py#L54-L65"
+    },
+    {
+      "path": "langgraph/channels/binop.py",
+      "name": "BinaryOperatorAggregate.update",
+      "line": 227,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/channels/binop.py#L226-L249"
+    }
+  ],
+  "lg03": [
+    {
+      "path": "langgraph/graph/message.py",
+      "name": "add_messages",
+      "line": 195,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/message.py#L69-L252"
+    },
+    {
+      "path": "langgraph/graph/message.py",
+      "name": "_apply_right_indexed",
+      "line": 263,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/message.py#L255-L311"
+    },
+    {
+      "path": "langgraph/channels/binop.py",
+      "name": "BinaryOperatorAggregate._update_indexed",
+      "line": 252,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/channels/binop.py#L251-L304"
+    }
+  ],
+  "lg04": [
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "_control_branch",
+      "line": 1767,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1766-L1792"
+    },
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "CompiledStateGraph.attach_branch",
+      "line": 1597,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1594-L1641"
+    },
+    {
+      "path": "langgraph/graph/_branch.py",
+      "name": "BranchSpec._route",
+      "line": 154,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/_branch.py#L146-L167"
+    },
+    {
+      "path": "langgraph/graph/_branch.py",
+      "name": "BranchSpec._finish",
+      "line": 199,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/_branch.py#L192-L225"
+    }
+  ],
+  "lg05": [
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.stream",
+      "line": 2875,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L2804-L3180"
+    },
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop.tick",
+      "line": 685,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L679-L740"
+    },
+    {
+      "path": "langgraph/pregel/_runner.py",
+      "name": "PregelRunner.tick",
+      "line": 197,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_runner.py#L184-L369"
+    },
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop.after_tick",
+      "line": 744,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L742-L818"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "apply_writes",
+      "line": 255,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L233-L344"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "_triggers",
+      "line": 1277,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L1270-L1287"
+    },
+    {
+      "path": "langgraph/channels/named_barrier_value.py",
+      "name": "NamedBarrierValue.update",
+      "line": 55,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/channels/named_barrier_value.py#L54-L65"
+    }
+  ],
+  "lg06": [
+    {
+      "path": "langgraph/graph/_branch.py",
+      "name": "BranchSpec._finish",
+      "line": 199,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/_branch.py#L192-L225"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "prepare_next_tasks",
+      "line": 436,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L391-L512"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "prepare_single_task",
+      "line": 547,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L523-L760"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "apply_writes",
+      "line": 255,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L233-L344"
+    }
+  ],
+  "lg07": [
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.invoke",
+      "line": 4048,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L4001-L4122"
+    },
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.stream",
+      "line": 2875,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L2804-L3180"
+    },
+    {
+      "path": "langgraph/pregel/_io.py",
+      "name": "map_output_updates",
+      "line": 124,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_io.py#L118-L174"
+    },
+    {
+      "path": "langgraph/pregel/_io.py",
+      "name": "map_output_values",
+      "line": 106,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_io.py#L100-L115"
+    }
+  ],
+  "lg08": [
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop._put_checkpoint",
+      "line": 1328,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L1317-L1466"
+    },
+    {
+      "path": "langgraph/checkpoint/memory/__init__.py",
+      "name": "InMemorySaver.put",
+      "line": 703,
+      "url": "https://github.com/langchain-ai/langgraph/blob/af4c30515ad5aca88394c1845cf81a5245355b84/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L682-L730"
+    },
+    {
+      "path": "langgraph/checkpoint/memory/__init__.py",
+      "name": "InMemorySaver.get_tuple",
+      "line": 505,
+      "url": "https://github.com/langchain-ai/langgraph/blob/af4c30515ad5aca88394c1845cf81a5245355b84/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L491-L571"
+    },
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.get_state",
+      "line": 1512,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L1508-L1531"
+    }
+  ],
+  "lg09": [
+    {
+      "path": "langgraph/types.py",
+      "name": "interrupt",
+      "line": 1077,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/types.py#L976-L1121"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "_scratchpad",
+      "line": 1299,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L1290-L1360"
+    },
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop._first",
+      "line": 968,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L965-L1315"
+    },
+    {
+      "path": "langgraph/checkpoint/memory/__init__.py",
+      "name": "InMemorySaver.put_writes",
+      "line": 753,
+      "url": "https://github.com/langchain-ai/langgraph/blob/af4c30515ad5aca88394c1845cf81a5245355b84/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L732-L768"
+    }
+  ],
+  "lg10": [
+    {
+      "path": "langgraph/pregel/_retry.py",
+      "name": "run_with_retry",
+      "line": 588,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_retry.py#L582-L691"
+    },
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop.put_writes",
+      "line": 496,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L492-L586"
+    },
+    {
+      "path": "langgraph/checkpoint/memory/__init__.py",
+      "name": "InMemorySaver.put_writes",
+      "line": 753,
+      "url": "https://github.com/langchain-ai/langgraph/blob/af4c30515ad5aca88394c1845cf81a5245355b84/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L732-L768"
+    },
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop._reapply_writes_to_succeeded_nodes",
+      "line": 885,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L875-L888"
+    }
+  ],
+  "lg11": [
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "CompiledStateGraph.attach_node",
+      "line": 1458,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1457-L1566"
+    },
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.stream",
+      "line": 2875,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L2804-L3180"
+    },
+    {
+      "path": "langgraph/pregel/_algo.py",
+      "name": "prepare_single_task",
+      "line": 547,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_algo.py#L523-L760"
+    },
+    {
+      "path": "langgraph/graph/state.py",
+      "name": "CompiledStateGraph.attach_node._get_updates",
+      "line": 1474,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/graph/state.py#L1471-L1509"
+    }
+  ],
+  "lg12": [
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.get_state_history",
+      "line": 1567,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L1558-L1596"
+    },
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.update_state",
+      "line": 2684,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L2673-L2684"
+    },
+    {
+      "path": "langgraph/pregel/main.py",
+      "name": "Pregel.bulk_update_state",
+      "line": 1684,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L1663-L2168"
+    },
+    {
+      "path": "langgraph/checkpoint/memory/__init__.py",
+      "name": "InMemorySaver.list",
+      "line": 595,
+      "url": "https://github.com/langchain-ai/langgraph/blob/af4c30515ad5aca88394c1845cf81a5245355b84/libs/checkpoint/langgraph/checkpoint/memory/__init__.py#L573-L680"
+    }
+  ],
+  "lg13": [
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._execute_model_sync",
+      "line": 1522,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1514-L1539"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "_pending_tool_call_sends",
+      "line": 2126,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L2100-L2131"
+    },
+    {
+      "path": "langgraph/prebuilt/tool_node.py",
+      "name": "ToolNode._execute_tool_sync",
+      "line": 983,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L964-L1063"
+    },
+    {
+      "path": "langgraph/types.py",
+      "name": "interrupt",
+      "line": 1077,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/types.py#L976-L1121"
+    },
+    {
+      "path": "langgraph/pregel/_loop.py",
+      "name": "PregelLoop.after_tick",
+      "line": 744,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L742-L818"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 **From a single `invoke` to the Pregel scheduler** · Python 3.12 · 中文 / English
 
+[双语目录 · Contents](docs/SUMMARY.md) · [调试指南 · Debugging](docs/debugging.md) · [第一章 · Start reading](docs/langchain/lc01.md)
+
 从一条库存查询出发，读懂模型调用、工具分派和状态提交，最后亲手恢复一个等待人工审批的订单。所有实验都使用真实框架，模型回复由本地脚本给出。安装后无需 API Key。
 
 Trace an inventory query from its first model call to a resumable approval workflow. The labs run the actual libraries with deterministic local responses. No provider account is required.
