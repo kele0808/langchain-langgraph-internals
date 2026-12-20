@@ -6,9 +6,16 @@
 
 顾客要买两件 A7，工具查到八件库存。模型为什么先回一条空消息？谁决定执行查库存的 Python 函数？等人审批的过程中程序可以退出吗？审批通过后，已经查过的库存还会再查一次吗？
 
-[从第一章开始](langchain/lc01.md) · [安装与调试](debugging.md) · [直接看结课项目](langgraph/lg13.md)
+[架构总览](architecture.md) · [默认从 S01 建立直觉](agent/s01.md) · [或从 LC01 读源码](langchain/lc01.md) · [附录 · 安装与调试](debugging.md)
 
-想先搭一个智能体？沿着[十站学习时间线](timeline.md)，从[手写工具循环](agent/s01.md)走到[三笔订单的审批与库存竞争](agent/s10.md)。每一站都可以单独运行。
+## 默认阅读路线
+
+1. [S01](agent/s01.md) → [S05](agent/s05.md)：应用线，先跑通工具循环与 `create_agent`
+2. [LC01](langchain/lc01.md) → [LC16](langchain/lc16.md)：Runnable、工具与智能体建图
+3. [LG01](langgraph/lg01.md) → [LG17](langgraph/lg17.md)：状态、Pregel、检查点与 interrupt
+4. [S06](agent/s06.md) → [S10](agent/s10.md)，并以 [LG13](langgraph/lg13.md) 收束
+
+Agent 线负责「怎么拼」；LC / LG 线负责「内部怎么实现」。重叠章节用文内对照链接跳转，避免把同一机制读两遍却分不清视角。完整对照表见[时间线](timeline.md)。
 
 ## 先跑一章
 
@@ -65,16 +72,17 @@ assert parser.invoke(message) == chain.invoke(question) == "8"
 | 组合 | [LC01](langchain/lc01.md) → [LC02](langchain/lc02.md) → [LC03](langchain/lc03.md) | 能逐步写出每一层输入。 |
 | 调用 | [LC04](langchain/lc04.md) → [LC05](langchain/lc05.md) → [LC06](langchain/lc06.md) → [LC07](langchain/lc07.md) | 能定位首块延迟和重复写入。 |
 | 数据 | [LC08](langchain/lc08.md) → [LC09](langchain/lc09.md) → [LC10](langchain/lc10.md) | 能区分结构、关联 ID 和证据。 |
-| 智能体 | [LC11](langchain/lc11.md) → [LC12](langchain/lc12.md) → [LC13](langchain/lc13.md) | 能解释为何模型被再次调用。 |
+| 智能体 | [LC11](langchain/lc11.md) → [LC16](langchain/lc16.md) | 能解释建图节点与工具循环。 |
+| 协议加深 | [LC14](langchain/lc14.md) → [LC15](langchain/lc15.md) | 能跟踪配置、分支与回退。 |
 
 ## 第二部分 · LangGraph
 
 | 路线 | 章节 | 完成标准 |
 | --- | --- | --- |
 | 状态 | [LG01](langgraph/lg01.md) → [LG02](langgraph/lg02.md) → [LG03](langgraph/lg03.md) → [LG04](langgraph/lg04.md) | 能预测并发写入和分支。 |
-| 执行 | [LG05](langgraph/lg05.md) → [LG06](langgraph/lg06.md) → [LG07](langgraph/lg07.md) | 能逐轮还原可见状态。 |
-| 恢复 | [LG08](langgraph/lg08.md) → [LG09](langgraph/lg09.md) → [LG10](langgraph/lg10.md) | 能判断哪个函数会再次进入。 |
-| 组合与实战 | [LG11](langgraph/lg11.md) → [LG12](langgraph/lg12.md) → [LG13](langgraph/lg13.md) | 能设计可恢复、可核对的审批。 |
+| 执行 | [LG05](langgraph/lg05.md) → [LG07](langgraph/lg07.md) · [LG14](langgraph/lg14.md) → [LG15](langgraph/lg15.md) | 能还原通道与主循环。 |
+| 恢复 | [LG08](langgraph/lg08.md) → [LG10](langgraph/lg10.md) · [LG16](langgraph/lg16.md) → [LG17](langgraph/lg17.md) | 能判断检查点与 resume。 |
+| 组合与实战 | [LG11](langgraph/lg11.md) → [LG13](langgraph/lg13.md) | 能设计可恢复、可核对的审批。 |
 
 ## 两套源码怎样相遇
 
@@ -97,13 +105,13 @@ assert parser.invoke(message) == chain.invoke(question) == "8"
             final state
 ```
 
-第一次读到 LC11 只盯住 messages 列表。读完 LG05 再回 LC11，把每次列表变化标到对应的调度步骤上。最后到 LG13，在外层审批节点处暂停。你会发现内层模型的第二次调用和外层审批节点的第二次进入，分别由路由和恢复机制驱动。
+第一次读到 LC11 只盯住 messages 列表。读完 LG05 / LG15 再回 LC11 / LC16，把每次列表变化标到对应的调度步骤上。最后到 LG13，在外层审批节点处暂停。你会发现内层模型的第二次调用和外层审批节点的第二次进入，分别由路由和恢复机制驱动。
 
 ## 源码阅读习惯
 
 1. 先遮住实测结果，写下返回值和副作用次数。
 2. 运行实验，再运行追踪脚本。从首次进入顺序里挑两个函数下断点。
-3. 记录输入、局部变量和返回值。看清对象在哪一行改变形态。
+3. 记录输入、局部变量和返回值。看清对象在哪一行改变形态。对照章内「源码摘录」。
 4. 修改章末练习要求的一个条件，调整断言，保留失败现场。
 
 本书基于固定版本编写。每章链接直接指向 GitHub 提交和函数范围。[版本表和官方资料](debugging.md)列出了五个包的对应关系。
