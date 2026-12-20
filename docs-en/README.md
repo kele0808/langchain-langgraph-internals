@@ -12,7 +12,7 @@ Follow an order for two units through a real agent and a resumable graph. Find o
 
 1. [S01](agent/s01.md) → [S05](agent/s05.md): application track through the tool loop and `create_agent`
 2. [LC01](langchain/lc01.md) → [LC16](langchain/lc16.md): runnables, tools, and agent graph build
-3. [LG01](langgraph/lg01.md) → [LG17](langgraph/lg17.md): state, Pregel, checkpoints, and interrupt
+3. [LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md): state, Pregel, checkpoints, interrupt, and the ReAct prebuilt graph
 4. [S06](agent/s06.md) → [S10](agent/s10.md), closing with [LG13](langgraph/lg13.md)
 
 The agent track answers how to assemble a working agent. The LC / LG tracks answer how the framework implements it. Overlapping topics use in-page cross-links so the same mechanism is not reread without a clear viewpoint. The full mapping lives on the [timeline](timeline.md).

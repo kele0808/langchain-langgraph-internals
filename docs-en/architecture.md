@@ -8,7 +8,7 @@ Learn the packages first, then follow one `invoke` across modules. Versions and 
 
 1. **Build intuition**: [S01](agent/s01.md) → [S05](agent/s05.md) (application track; jump to source chapters when a mechanism appears)
 2. **LangChain source track**: [LC01](langchain/lc01.md) → [LC16](langchain/lc16.md)
-3. **LangGraph source track**: [LG01](langgraph/lg01.md) → [LG17](langgraph/lg17.md)
+3. **LangGraph source track**: [LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md)
 4. **Synthesis**: [S06](agent/s06.md) → [S10](agent/s10.md), closing with [LG13](langgraph/lg13.md)
 
 The agent track answers how to assemble a working agent. The LC / LG tracks answer how the framework implements it. When topics overlap, treat the source chapter as canonical and use cross-links from the application labs.
@@ -23,7 +23,7 @@ If you already ship `create_agent` in production, still run S01–S05 first: the
 | `langchain` | `agents/factory.py`, `agents/middleware/` | `create_agent` graph build and middleware |
 | `langgraph` | `graph/`, `pregel/`, `channels/`, `types.py` | StateGraph compile, Pregel, channels, interrupt |
 | `langgraph-checkpoint` | `checkpoint/base/`, `checkpoint/memory/` | Checkpoint shape and savers |
-| `langgraph-prebuilt` | `prebuilt/tool_node.py` | `ToolNode`, `ToolRuntime` |
+| `langgraph-prebuilt` | `prebuilt/tool_node.py`, `prebuilt/chat_agent_executor.py` | `ToolNode`, `tools_condition`, `create_react_agent` |
 
 `langchain_core` stays vendor-neutral: LC chapters start from `Runnable` and `BaseChatModel`, not a specific SDK. The v1 `langchain` package concentrates the agent factory in `agents/factory.py` with middleware alongside. `langgraph` owns stateful, resumable execution: the compiled artifact is `Pregel`, not a hidden singleton; checkpoints live in their own package, so LG13/LG17 pair `langgraph-checkpoint` with `interrupt` in `types.py`. Prebuilt `ToolNode` sits in `langgraph-prebuilt` so S04 onward can breakpoint “graph orchestration” separately from “tool execution.”
 
@@ -49,6 +49,17 @@ create_agent(...)
              └─ model_node → tools → model_node → ...
 ```
 
+### create_react_agent (prebuilt, deprecated)
+
+```text
+create_react_agent(...)
+  ├─ StateGraph: agent + tools (+ optional hooks)
+  ├─ should_continue  (v2 may Send fan-out)
+  └─ compile → agent ↔ tools loop
+       Compare public tools_condition and ToolNode
+       See [LG18](langgraph/lg18.md)
+```
+
 ### StateGraph / Pregel
 
 ```text
@@ -61,14 +72,14 @@ StateGraph.compile
          checkpointer.put  (per durability)
 ```
 
-The three ASCII trees are intentional abstractions: one `RunnableSequence.invoke` runs in-process in order; one outward `create_agent` `invoke` may span several super-steps (model → tools → model), and each super-step may still call `BaseChatModel.invoke` or `ToolNode._execute_tool_sync`. High `starts` in a trace does not mean deep call nesting—see [Debugging and versions](debugging.md). In S09/S10 count business pauses and checkpoint writes, not the `resumes` column alone.
+The ASCII trees are intentional abstractions: one `RunnableSequence.invoke` runs in-process in order; one outward `create_agent` `invoke` may span several super-steps (model → tools → model), and each super-step may still call `BaseChatModel.invoke` or `ToolNode._execute_tool_sync`. High `starts` in a trace does not mean deep call nesting—see [Debugging and versions](debugging.md). In S09/S10 count business pauses and checkpoint writes, not the `resumes` column alone.
 
 ## Application track ↔ source track
 
 | Phenomenon in an application lab | First source chapters to open |
 | --- | --- |
 | Empty `content` but tool requests | LC04 · LC09 |
-| Conditional edges between model and tools | LG04 · LG05 |
+| Conditional edges between model and tools | LG04 (branches) · [LG18](langgraph/lg18.md) (`tools_condition` / `create_react_agent`) |
 | Overwriting a `ToolMessage` by id | LG03 |
 | Parallel stock calls | LG06 · LC11 |
 | `interrupt` and `Command(resume=)` | LG08–LG09 · LG17 |

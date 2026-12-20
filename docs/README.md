@@ -12,7 +12,7 @@
 
 1. [S01](agent/s01.md) → [S05](agent/s05.md)：应用线，先跑通工具循环与 `create_agent`
 2. [LC01](langchain/lc01.md) → [LC16](langchain/lc16.md)：Runnable、工具与智能体建图
-3. [LG01](langgraph/lg01.md) → [LG17](langgraph/lg17.md)：状态、Pregel、检查点与 interrupt
+3. [LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md)：状态、Pregel、检查点、interrupt 与 ReAct 预置图
 4. [S06](agent/s06.md) → [S10](agent/s10.md)，并以 [LG13](langgraph/lg13.md) 收束
 
 Agent 线负责「怎么拼」；LC / LG 线负责「内部怎么实现」。重叠章节用文内对照链接跳转，避免把同一机制读两遍却分不清视角。完整对照表见[时间线](timeline.md)。

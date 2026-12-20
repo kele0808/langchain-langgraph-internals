@@ -42,6 +42,7 @@
 * [LG15 · Pregel main loop and task preparation](langgraph/lg15.md)
 * [LG16 · Checkpoint shape and saver APIs](langgraph/lg16.md)
 * [LG17 · Internals of interrupt and resume writes](langgraph/lg17.md)
+* [LG18 · ReAct with create_react_agent and ToolNode](langgraph/lg18.md)
 
 ## Agent · Application track
 

@@ -8,7 +8,7 @@
 
 1. **建立直觉**：[S01](agent/s01.md) → [S05](agent/s05.md)（应用线，遇机制再跳源码章）
 2. **LangChain 源码线**：[LC01](langchain/lc01.md) → [LC16](langchain/lc16.md)
-3. **LangGraph 源码线**：[LG01](langgraph/lg01.md) → [LG17](langgraph/lg17.md)
+3. **LangGraph 源码线**：[LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md)
 4. **综合**：[S06](agent/s06.md) → [S10](agent/s10.md)，并以 [LG13](langgraph/lg13.md) 收束
 
 Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架内部如何实现」。重叠机制以源码章为准，应用章用对照链接跳转。
@@ -23,7 +23,7 @@ Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架
 | `langchain` | `agents/factory.py`、`agents/middleware/` | `create_agent` 建图与中间件 |
 | `langgraph` | `graph/`、`pregel/`、`channels/`、`types.py` | StateGraph 编译、Pregel 调度、通道、interrupt |
 | `langgraph-checkpoint` | `checkpoint/base/`、`checkpoint/memory/` | Checkpoint 结构与 saver |
-| `langgraph-prebuilt` | `prebuilt/tool_node.py` | `ToolNode`、`ToolRuntime` |
+| `langgraph-prebuilt` | `prebuilt/tool_node.py`、`prebuilt/chat_agent_executor.py` | `ToolNode`、`tools_condition`、`create_react_agent` |
 
 `langchain_core` 与具体厂商适配器解耦：LC 章从 `Runnable` 与 `BaseChatModel` 起讲，不绑定 OpenAI SDK。`langchain` 包在 v1 里把智能体工厂收敛到 `agents/factory.py`，middleware 与 HITL 挂在同目录。`langgraph` 负责「有状态、可恢复」的执行核：编译产物是 `Pregel`，不是神秘的 runtime 单例；checkpoint 在独立包里，所以读 LG13/LG17 时要同时打开 `langgraph-checkpoint` 与 `types.py` 里的 `interrupt`。预置 `ToolNode` 故意放在 prebuilt：应用线 S04 起用的节点实现与核心调度分离，方便你对照「图编排」和「工具执行」两个断点集。
 
@@ -49,6 +49,17 @@ create_agent(...)
              └─ model_node → tools → model_node → ...
 ```
 
+### create_react_agent（prebuilt，已 deprecated）
+
+```text
+create_react_agent(...)
+  ├─ StateGraph: agent + tools (+ optional hooks)
+  ├─ should_continue  (v2 may Send fan-out)
+  └─ compile → agent ↔ tools loop
+       Compare public tools_condition and ToolNode
+       See [LG18](langgraph/lg18.md)
+```
+
 ### StateGraph / Pregel
 
 ```text
@@ -61,14 +72,14 @@ StateGraph.compile
          checkpointer.put  (per durability)
 ```
 
-上面三棵 ASCII 树刻意抽象：`RunnableSequence` 的一次 `invoke` 只在当前进程内顺序执行；`create_agent` 把模型与工具注册成节点后，一次对外 `invoke` 可能跨多个 super-step（模型 → 工具 → 模型），每一次 super-step 里仍可能再调用 `BaseChatModel.invoke` 或 `ToolNode._execute_tool_sync`。读 trace 时「starts 多 ≠ 调用层数深」，见 [调试与版本](debugging.md) 对 `starts`/`resumes` 的说明；S09/S10 恢复工作流时要数的是业务暂停次数与 checkpoint 写入，而不是单独盯 `resumes` 列。
+上面几棵 ASCII 树刻意抽象：`RunnableSequence` 的一次 `invoke` 只在当前进程内顺序执行；`create_agent` 把模型与工具注册成节点后，一次对外 `invoke` 可能跨多个 super-step（模型 → 工具 → 模型），每一次 super-step 里仍可能再调用 `BaseChatModel.invoke` 或 `ToolNode._execute_tool_sync`。读 trace 时「starts 多 ≠ 调用层数深」，见 [调试与版本](debugging.md) 对 `starts`/`resumes` 的说明；S09/S10 恢复工作流时要数的是业务暂停次数与 checkpoint 写入，而不是单独盯 `resumes` 列。
 
 ## 应用线与源码线的衔接点
 
 | 你在应用线看到的现象 | 建议首个源码落点 |
 | --- | --- |
 | 空 `content` 仍有工具请求 | LC04（消息进模型）· LC09（工具 invoke 信封） |
-| 图里条件边在模型与工具间来回 | LG04（分支）· LG05（`tools_condition` 同类逻辑） |
+| 图里条件边在模型与工具间来回 | LG04（分支）· [LG18](langgraph/lg18.md)（`tools_condition` / `create_react_agent`） |
 | 同 ID 覆盖 ToolMessage | LG03（消息归并） |
 | 并行两个 stock 调用 | LG06（PUSH/Send）· LC11（工厂发 Send） |
 | `interrupt` 与 `Command(resume=)` | LG08–LG09 · LG17 |

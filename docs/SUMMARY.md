@@ -42,6 +42,7 @@
 * [LG15 · Pregel 主循环与任务准备](langgraph/lg15.md)
 * [LG16 · Checkpoint 结构与 saver 接口](langgraph/lg16.md)
 * [LG17 · interrupt/resume 的内部写入](langgraph/lg17.md)
+* [LG18 · ReAct 与 create_react_agent / ToolNode](langgraph/lg18.md)
 
 ## Agent · 应用与调试线
 

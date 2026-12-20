@@ -1176,5 +1176,31 @@
       "line": 4001,
       "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/main.py#L4001-L4122"
     }
+  ],
+  "lg18": [
+    {
+      "path": "langgraph/prebuilt/tool_node.py",
+      "name": "tools_condition",
+      "line": 1654,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L1654-L1731"
+    },
+    {
+      "path": "langgraph/prebuilt/tool_node.py",
+      "name": "ToolNode._func",
+      "line": 835,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L835-L868"
+    },
+    {
+      "path": "langgraph/prebuilt/tool_node.py",
+      "name": "ToolNode._execute_tool_sync",
+      "line": 964,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/tool_node.py#L964-L1063"
+    },
+    {
+      "path": "langgraph/prebuilt/chat_agent_executor.py",
+      "name": "create_react_agent",
+      "line": 279,
+      "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/prebuilt/langgraph/prebuilt/chat_agent_executor.py#L279-L1003"
+    }
   ]
 }
