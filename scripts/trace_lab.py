@@ -1,54 +1,61 @@
-"""Print each selected function once, with the number of observed calls."""
-import io
+"""Count first execution and normal resumption separately on Python 3.12."""
+import argparse
 import json
-from contextlib import redirect_stdout
 from pathlib import Path
 import runpy
 import sys
 import sysconfig
 import threading
 
-root = Path(__file__).resolve().parents[1]
-points = json.loads((root / "scripts/points.json").read_text(encoding="utf-8"))
-stages = json.loads((root / "scripts/stages.json").read_text(encoding="utf-8"))
-catalog = {**points, **stages}
-if len(sys.argv) != 2 or sys.argv[1] not in catalog:
-    raise SystemExit(
-        "usage: python scripts/trace_lab.py lc01  # lc01..lc13, lg01..lg13, s01..s10"
-    )
-lab = sys.argv[1]
-program = root / ("agent" if lab in stages else "labs") / f"{lab}.py"
-site = Path(sysconfig.get_path("purelib"))
-targets = {(str(site / p["path"]), p["name"]): p["line"] for p in catalog[lab]}
-order = []
-counts = {}
-lock = threading.Lock()
+ROOT = Path(__file__).resolve().parents[1]
 
-def observe(frame, event, arg):
-    if event != "call":
-        return
-    code = frame.f_code
-    key = (code.co_filename, code.co_qualname.replace(".<locals>.", "."))
-    if key in targets:
-        with lock:
-            if key not in counts:
-                order.append(key)
-                counts[key] = 0
-            counts[key] += 1
 
-captured = io.StringIO()
-threading.setprofile(observe)
-sys.setprofile(observe)
-try:
-    with redirect_stdout(captured):
-        runpy.run_path(str(program), run_name="__main__")
-finally:
-    sys.setprofile(None)
-    threading.setprofile(None)
-if not order:
-    raise SystemExit("No matching calls. Check the virtual environment and versions.")
-for index, key in enumerate(order, start=1):
-    print(
-        f"  {index:02d} {key[1]}  ({Path(key[0]).name}:{targets[key]})  x{counts[key]}"
-    )
-sys.stdout.write(captured.getvalue())
+def trace(targets, run):
+    """Return counts in order of first execution, across interpreter threads."""
+    monitoring = sys.monitoring
+    events = monitoring.events
+    tool = monitoring.PROFILER_ID
+    counts = {}
+    lock = threading.Lock()
+
+    def record(column):
+        def observe(code, offset):
+            key = (code.co_filename, code.co_qualname.replace(".<locals>.", "."))
+            if key not in targets:
+                return monitoring.DISABLE
+            with lock:
+                counts.setdefault(key, [0, 0])[column] += 1
+        return observe
+
+    monitoring.use_tool_id(tool, "book-lab")
+    try:
+        monitoring.register_callback(tool, events.PY_START, record(0))
+        monitoring.register_callback(tool, events.PY_RESUME, record(1))
+        monitoring.set_events(tool, events.PY_START | events.PY_RESUME)
+        run()
+    finally:
+        monitoring.set_events(tool, 0)
+        monitoring.register_callback(tool, events.PY_START, None)
+        monitoring.register_callback(tool, events.PY_RESUME, None)
+        monitoring.free_tool_id(tool)
+    return counts
+
+
+def main():
+    points = json.loads((ROOT / "scripts/points.json").read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("lab", choices=points)
+    lab = parser.parse_args().lab
+    site = Path(sysconfig.get_path("purelib"))
+    targets = {(str(site / p["path"]), p["name"]): p["line"] for p in points[lab]}
+    path = ROOT / "labs" / f"{lab}.py"
+    counts = trace(targets, lambda: runpy.run_path(str(path), run_name="__main__"))
+    if not counts:
+        raise SystemExit("No matching calls. Check the virtual environment and versions.")
+    for i, (key, (starts, resumes)) in enumerate(counts.items(), 1):
+        location = f"{Path(key[0]).name}:{targets[key]}"
+        print(f"  {i:02} {key[1]}  ({location})  starts={starts} resumes={resumes}")
+
+
+if __name__ == "__main__":
+    main()

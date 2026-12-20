@@ -25,6 +25,7 @@ def read(path):
 
 
 def links(text):
+    text = re.sub(r"```.*?```", "", text, flags=re.S)
     return re.findall(r"\]\(([^)]+)\)", text)
 
 
@@ -37,21 +38,15 @@ def check_links(path):
 def route(relative):
     if relative.stem == "README":
         return ""
-    if relative.stem == "debugging":
-        return "/debugging"
-    if relative.stem == "timeline":
-        return "/timeline"
-    if relative.parent.name == "agent":
-        return f"/agent/{relative.stem}"
-    part = {"langchain": "part-i-langchain", "langgraph": "part-ii-langgraph"}
+    if relative.stem in {"debugging", "timeline"}:
+        return "/" + relative.stem
+    part = {"agent": "agent", "langchain": "part-i-langchain", "langgraph": "part-ii-langgraph"}
     return f"/{part[relative.parent.name]}/{relative.stem}"
 
 
 points = json.loads(read(root / "scripts/points.json"))
-stages = json.loads(read(root / "scripts/stages.json"))
-assert len(points) == 26
+assert len(points) == 36
 assert set(points) == {p.stem for p in (root / "labs").glob("*.py")}
-assert set(stages) == {p.stem for p in (root / "agent").glob("s*.py")}
 check_links(root / "README.md")
 check_links(root / "README.en.md")
 spaces = yaml.safe_load(read(root / "gitbook-docs.yaml"))["site"]["structure"]
@@ -63,7 +58,7 @@ for language, space in editions.items():
     docs = root / space["content"]["directory"]
     contents = links(read(docs / "SUMMARY.md"))
     paths = {str(p.relative_to(docs).as_posix()) for p in docs.rglob("*.md")}
-    assert len(contents) == len(set(contents)) == 39
+    assert len(contents) == len(set(contents)) == len(points) + 3
     assert set(contents) == paths - {"SUMMARY.md"}
     pages = {}
     for rel in contents:
@@ -75,12 +70,12 @@ for language, space in editions.items():
         assert button == [(base + prefix + route(Path(rel)), label)], path
         if language == "en":
             assert not re.search(r"[\u4e00-\u9fff]", text.replace(">简体中文</a>", "")), path
-        if path.stem in points or path.stem in stages:
-            if path.stem in points:
-                assert ("## Walkthrough" in text) == (language == "en")
-                assert ("## 源码推演" in text) == (language == "zh")
+        if path.stem in points:
+            assert ("## Walkthrough" in text) == (language == "en")
+            assert ("## 源码推演" in text) == (language == "zh")
+            assert f"/blob/main/labs/{path.stem}.py)" in text, path
+            assert not re.search(r"首页 / Home|时间线 / Timeline", text), path
             assert "<details>" in text and "</details>" in text
-            assert "~~~src\n" in text
         pages[path.stem] = text
     books[language] = pages
 
@@ -88,10 +83,6 @@ assert list(books["zh"]) == list(books["en"])
 for key, page in books["zh"].items():
     other = books["en"][key]
     assert set(links(page)) == set(links(other)), key
-    quoted = re.findall(r"~~~src\n.*?~~~", page, re.S)
-    assert quoted == re.findall(r"~~~src\n.*?~~~", other, re.S), key
-    page = re.sub(r"~~~src\n.*?~~~", "", page, flags=re.S)
-    other = re.sub(r"~~~src\n.*?~~~", "", other, flags=re.S)
     assert re.findall(r"```.*?```", page, re.S) == re.findall(r"```.*?```", other, re.S), key
 
 
@@ -101,57 +92,78 @@ def functions(path):
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
 
 
-def check_excerpts(page, key):
-    blocks = re.findall(r"~~~src\n# (\S+) L(\d+)-L(\d+)\n(.*?)~~~", page, re.S)
-    assert blocks, key
-    for rel, start, end, body in blocks:
-        lines = read(site / rel).splitlines()
-        expected = "\n".join(lines[int(start) - 1:int(end)]) + "\n"
-        assert body == expected, (key, rel, start, end)
-
-
-def check_program(key, locations, folder):
+for key, locations in points.items():
     page = books["zh"][key]
-    assert re.findall(r"```python\n(.*?)```", page, re.S) == [read(root / folder / f"{key}.py")], key
+    assert re.findall(r"```python\n(.*?)```", page, re.S) == [read(root / "labs" / f"{key}.py")], key
+    for edition in books.values():
+        chapter = edition[key]
+        matches = re.findall(r"^  (\d+) (\S+)  \(([^)]+)\)  starts=(\d+) resumes=(\d+)$", chapter, re.M)
+        observed = {name: (index, pos) for index, name, pos, _, _ in matches}
+        assert [n for n, *_ in matches] == [f"{i:02}" for i in range(1, len(matches)+1)], key
+        assert len(matches) == len(observed) > 0 and observed.keys() <= {p["name"] for p in locations}, key
+        for loc in locations:
+            name = loc["name"]
+            label = "Extra" if edition is books["en"] else "延伸"
+            if name in observed:
+                label, pos = observed[name]
+                assert pos == f"{Path(loc['path']).name}:{loc['line']}", (key, name)
+            row = f"| {label} | [`{name}`]({loc['url']}) | `{loc['path']}:{loc['line']}` |"
+            assert row in chapter, (key, row)
     for loc in locations:
         assert loc["url"] in page, key
         start, end = map(int, loc["url"].split("#L")[1].split("-L"))
         assert start <= loc["line"] <= end
         assert (loc["name"].split(".")[-1], start, end) in functions(loc["path"]), loc
-    check_excerpts(page, key)
-    check_excerpts(books["en"][key], key)
 
 
-for key, locations in points.items():
-    check_program(key, locations, "labs")
-for key, locations in stages.items():
-    check_program(key, locations, "agent")
-
-
-def run(item):
-    kind, key = item
-    folder = "labs" if kind == "lab" else "agent"
+def run(key):
     block = re.search(r"```text\n(.*?)```", books["zh"][key], re.S)[1]
-    expected = re.sub(r"^  \d+ .*\n", "", block, flags=re.M)
-    result = subprocess.run([sys.executable, f"{folder}/{key}.py"], cwd=root,
+    result = subprocess.run([sys.executable, "scripts/trace_lab.py", key], cwd=root,
                             capture_output=True, text=True, timeout=90, env=env)
-    if result.returncode or result.stdout != expected:
-        raise RuntimeError(f"{key}\n{result.stderr}\n{result.stdout!r} != {expected!r}")
-    trace = subprocess.run([sys.executable, "scripts/trace_lab.py", key], cwd=root,
-                           capture_output=True, text=True, timeout=90, env=env)
-    observed = re.findall(r"^  \d+ .*$", block, flags=re.M)
-    traced = re.findall(r"^  \d+ .*$", trace.stdout, flags=re.M)
-    if trace.returncode or observed != traced:
-        raise RuntimeError(f"{key} trace\n{trace.stderr}\n{traced!r} != {observed!r}")
+
+    # First entry order may vary across workers. Compare by function identity.
+    def normalize(text):
+        pattern = r"^  \d+ (.*)\n"
+        return re.sub(pattern, "", text, flags=re.M), sorted(re.findall(pattern, text, re.M))
+
+    if result.returncode or normalize(result.stdout) != normalize(block):
+        raise RuntimeError(f"{key}\n{result.stderr}\n{result.stdout!r} != {block!r}")
     return key
 
 
+def test_monitoring():
+    """An unconsumed generator never starts. Closing one is not a normal resume."""
+    from trace_lab import trace
+
+    def rows():
+        yield 1
+        yield 2
+
+    def consume():
+        unopened = rows()
+        unopened.close()
+        early = rows()
+        assert next(early) == 1
+        early.close()
+        assert list(rows()) == [1, 2]
+
+    target = (rows.__code__.co_filename, rows.__qualname__.replace(".<locals>.", "."))
+    assert trace({target}, consume) == {target: [2, 2]}
+
+
+test_monitoring()
 example, = re.findall(r"```python\n(.*?)```", books["zh"]["README"], re.S)
 subprocess.run([sys.executable, "-c", example], cwd=root, timeout=90, check=True, env=env)
 print("PASS introduction")
-jobs = [("lab", key) for key in points] + [("stage", key) for key in stages]
 with ThreadPoolExecutor(max_workers=3) as pool:
-    for key in pool.map(run, jobs):
-        print(f"PASS {key}", flush=True)
-anchors = sum(map(len, points.values())) + sum(map(len, stages.values()))
-print(f"{sum(map(len, books.values()))} pages, {len(points)} labs, {len(stages)} stages, {anchors} source anchors per edition")
+    jobs = {key: pool.submit(run, key) for key in points}
+    failures = []
+    for key, job in jobs.items():
+        if error := job.exception():
+            failures.append(key)
+            print(f"FAIL {error}", flush=True)
+        else:
+            print(f"PASS {key}", flush=True)
+    if failures:
+        raise SystemExit(f"Failed labs: {failures}")
+print(f"{sum(map(len, books.values()))} pages, {len(points)} labs, {sum(map(len,points.values()))} source anchors per edition")

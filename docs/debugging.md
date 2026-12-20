@@ -14,8 +14,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
 export LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false
-python agent/s01.py
-python scripts/trace_lab.py s01
+python labs/lc01.py
+python scripts/trace_lab.py lc01
 ```
 
 Windows PowerShell 下可以替换环境创建和激活命令。
@@ -26,7 +26,7 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements.txt
 $env:LANGSMITH_TRACING = "false"
 $env:LANGCHAIN_TRACING_V2 = "false"
-python scripts/trace_lab.py s01
+python scripts/trace_lab.py lc01
 ```
 
 ## 第一次下断点
@@ -49,7 +49,22 @@ w
 
 ## 如何读追踪结果
 
-`scripts/points.json` 和 `scripts/stages.json` 保存每章选择的函数、永久链接和本地语句位置。`trace_lab.py` 用 Python profile 回调记录函数进入事件，包括新线程。编号是首次进入的顺序，行末的 `xN` 是调用次数。次数不是调用深度或耗时。生成器可能被多次恢复。标为「延伸」的位置是延伸阅读。完整调用栈以调试器为准。请只对实验使用该追踪脚本。
+`scripts/points.json` 记录每章选择的函数、源码永久链接和本地断点位置。使用 Python 3.12 的 `sys.monitoring` 在同一个解释器内观察主线程和工作线程。脚本先打印实验输出，结束后再按每个函数第一次执行的顺序列出汇总。编号不代表调用深度。标为「延伸」的函数在本次运行中没有命中。
+
+| 列 | 观察事件 | 怎样理解 |
+| --- | --- | --- |
+| `starts` | `PY_START` | 函数体开始执行。只创建生成器而不迭代时不会增加。 |
+| `resumes` | `PY_RESUME` | 从暂停处正常恢复。通过异常进入的 `PY_THROW` 单独处理，不计在内。 |
+
+用 [LC05](langchain/lc05.md) 验证。两条管道各消费一次 abc，`_stream` 启动两次，每次从三个 yield 各恢复一次，共六次恢复。再看 [LG12](langgraph/lg12.md)，找到目标后就停止遍历，关闭生成器不会多算一次启动。在 [S09](agent/s09.md) 中恢复工作流时，节点可以从头执行，应观察启动列。
+
+```bash
+python scripts/compare_stages.py s04 s05
+python scripts/trace_lab.py s09
+python scripts/check.py
+```
+
+全量检查逐项核对实验输出和计数。跨线程的首次进入次序可能不同，因此实际运行按函数名比较。需要判断谁调用了谁时，请在断点查看完整调用栈。
 
 ## 固定源码
 
@@ -65,8 +80,8 @@ w
 
 ## 官方资料
 
-- [Models](https://docs.langchain.com/oss/python/langchain/models) · [Agents](https://docs.langchain.com/oss/python/langchain/agents) · [Structured output](https://docs.langchain.com/oss/python/langchain/structured-output)
-- [Graph API](https://docs.langchain.com/oss/python/langgraph/graph-api) · [Pregel](https://docs.langchain.com/oss/python/langgraph/pregel) · [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence) · [Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
-- [Python API reference](https://reference.langchain.com/python/) · [GitBook Git Sync](https://gitbook.com/docs/getting-started/git-sync)
+- [模型](https://docs.langchain.com/oss/python/langchain/models) · [智能体](https://docs.langchain.com/oss/python/langchain/agents) · [结构化输出](https://docs.langchain.com/oss/python/langchain/structured-output)
+- [图接口](https://docs.langchain.com/oss/python/langgraph/graph-api) · [Pregel](https://docs.langchain.com/oss/python/langgraph/pregel) · [持久化](https://docs.langchain.com/oss/python/langgraph/persistence) · [中断](https://docs.langchain.com/oss/python/langgraph/interrupts)
+- [Python 接口参考](https://reference.langchain.com/python/) · [GitBook 仓库同步](https://gitbook.com/docs/getting-started/git-sync)
 
 官方文档会持续更新。若和本书实验有差异，请优先对照表格里的版本。

@@ -98,8 +98,9 @@ function display(){
  search.placeholder=english?'Search chapters':'搜索全文';
  search.setAttribute('aria-label',search.placeholder);
  $('#empty').textContent=english?'No results':'没有匹配章节';
- const number=i%(pages.length/2);
- $('#chapter').textContent=(number+1)+' / '+(pages.length/2)+'  ·  '+key.toUpperCase();
+ const group=key.replace(/\d+$/,'');
+ const total=pages.filter(p=>p.id.startsWith(prefix+group)&&/\d$/.test(p.id)).length;
+ $('#chapter').textContent=total?key.toUpperCase()+' / '+total:(english?'Guide':'阅读指南');
  document.title=pages[i].querySelector('h1').textContent+' | LangChain × LangGraph';
  search.value='';
  filter();

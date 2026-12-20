@@ -1,4 +1,5 @@
 """Build an offline reader with per-chapter language switching (Pandoc 3)."""
+from base64 import b64encode
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
 from pathlib import Path
@@ -15,8 +16,11 @@ for prefix, folder in [("", "docs"), ("en-", "docs-en")]:
     for title, rel in chapters:
         path = docs / rel
         key = prefix + path.stem
-        if path.stem in ("s01", "lc01", "lg01"):
-            name = {"s01": "01  /  Timeline", "lc01": "02  /  LangChain", "lg01": "03  /  LangGraph"}[path.stem]
+        if path.stem == "s01":
+            name = "Agent lab" if prefix else "智能体实验"
+            links.append(f'<h3 data-prefix="{prefix}">{name}</h3>')
+        if path.stem in ("lc01", "lg01"):
+            name = "01  /  LangChain" if path.stem == "lc01" else "02  /  LangGraph"
             links.append(f'<h3 data-prefix="{prefix}">{name}</h3>')
         links.append(f'<a href="#{key}" data-prefix="{prefix}">{escape(title)}</a>')
         pages.append((path, prefix, key))
@@ -33,6 +37,14 @@ def render(page):
     ], input=source.encode()).decode()
     output = re.sub(r'href="(?!https?://)([^"]+)\.md"',
                     lambda m: f'href="#{prefix}{Path(m[1]).stem}"', output)
+    lab = root / "labs" / f"{path.stem}.py"
+    if lab.is_file():
+        # The entire reader should work even if copied away from the repository.
+        url = f'https://github.com/kele0808/langchain-langgraph-internals/blob/main/labs/{lab.name}'
+        encoded = b64encode(lab.read_bytes()).decode("ascii")
+        original = f'href="{url}"'
+        assert output.count(original) == 1, path
+        output = output.replace(original, f'download="{lab.name}" href="data:text/plain;base64,{encoded}"')
     output = output.replace("<table>", '<div class="table"><table>').replace("</table>", "</table></div>")
     return f'<article id="{key}" hidden>{output}</article>'
 

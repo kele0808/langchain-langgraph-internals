@@ -6,7 +6,9 @@
 
 顾客要买两件 A7，工具查到八件库存。模型为什么先回一条空消息？谁决定执行查库存的 Python 函数？等人审批的过程中程序可以退出吗？审批通过后，已经查过的库存还会再查一次吗？
 
-[从时间线开始](timeline.md) · [第一站](agent/s01.md) · [安装与调试](debugging.md) · [直接看结课项目](langgraph/lg13.md)
+[从第一章开始](langchain/lc01.md) · [安装与调试](debugging.md) · [直接看结课项目](langgraph/lg13.md)
+
+想先搭一个智能体？沿着[十站学习时间线](timeline.md)，从[手写工具循环](agent/s01.md)走到[三笔订单的审批与库存竞争](agent/s10.md)。每一站都可以单独运行。
 
 ## 先跑一章
 
@@ -18,14 +20,10 @@ cd langchain-langgraph-internals
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/trace_lab.py s01
+python scripts/trace_lab.py lc01
 ```
 
 Windows 环境和断点操作见[调试指南](debugging.md)。实验使用本地脚本提供模型回复，运行真实的框架代码。安装后无需 API Key。模型行为、服务商兼容性和生产数据库不在这些实验的验证范围内。
-
-## 主线
-
-先走[时间线](timeline.md)的十站。每一站只增加一个机制：手写循环、绑定工具、消息合并、图调度、工厂组装、多调用、失败边界、中间件、审批中断，最后是订单审批。读完 S02 再读 [LC09](langchain/lc09.md)，读完 S03 再读 [LG03](langgraph/lg03.md)，读完 S05 再读 [LC11](langchain/lc11.md)。
 
 ## 从一条能运行的链开始
 
@@ -60,7 +58,7 @@ assert parser.invoke(message) == chain.invoke(question) == "8"
 
 试把 A7 改成 B2。提示会变化，回复仍为 8，因为模型脚本中只有一个答案。到 LC10 再让不同 SKU 决定检索结果，LC11 则由模型发起工具请求。要理解管道本身，先去 LC01 看 Python 如何处理两个竖线运算符。
 
-## 深读 · LangChain
+## 第一部分 · LangChain
 
 | 路线 | 章节 | 完成标准 |
 | --- | --- | --- |
@@ -69,7 +67,7 @@ assert parser.invoke(message) == chain.invoke(question) == "8"
 | 数据 | [LC08](langchain/lc08.md) → [LC09](langchain/lc09.md) → [LC10](langchain/lc10.md) | 能区分结构、关联 ID 和证据。 |
 | 智能体 | [LC11](langchain/lc11.md) → [LC12](langchain/lc12.md) → [LC13](langchain/lc13.md) | 能解释为何模型被再次调用。 |
 
-## 深读 · LangGraph
+## 第二部分 · LangGraph
 
 | 路线 | 章节 | 完成标准 |
 | --- | --- | --- |
@@ -99,7 +97,7 @@ assert parser.invoke(message) == chain.invoke(question) == "8"
             final state
 ```
 
-时间线走到 S05 时，先盯住 messages 列表。读完 LG05 再回 LC11，把每次列表变化标到对应的调度步骤上。S09 和 LG13 都在审批处暂停。内层模型的第二次调用由路由驱动，外层审批节点的第二次进入由恢复机制驱动。
+第一次读到 LC11 只盯住 messages 列表。读完 LG05 再回 LC11，把每次列表变化标到对应的调度步骤上。最后到 LG13，在外层审批节点处暂停。你会发现内层模型的第二次调用和外层审批节点的第二次进入，分别由路由和恢复机制驱动。
 
 ## 源码阅读习惯
 

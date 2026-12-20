@@ -1,64 +1,41 @@
-# Timeline
+# Agent learning timeline
 
 <a href="https://kele-1.gitbook.io/kele-docs/timeline" class="button secondary">简体中文</a>
 
-The main path has ten stages. Each stage adds one mechanism to the same inventory lookup. Run the program, then read the pinned source. The LC and LG chapters are deep dives beside this path.
+Start with a customer asking how many A7 units are left. The first five labs follow one receipt from a Python list into a compiled graph. The next five add multiple requests, access rules and approval to an order. Each experiment runs independently without an API key.
 
-[Start at S01](agent/s01.md) · [Guide](README.md)
+[Setup and debugging](debugging.md) · [Start with S01](agent/s01.md) · [Reading guide](README.md)
 
-## How to read
+## Choose a question
 
-1. Cover the observed output and write down the message types and whether the tool runs.
-2. Run `python agent/sNN.py`, then `python scripts/trace_lab.py sNN`. Read `xN`. A second entry matters as much as the first.
-3. Read the quoted source lines, then set a breakpoint.
-4. Run `python scripts/compare_stages.py s04 s05` to see which lines changed between neighboring stages.
-
-## Layers
-
-| Layer | Stages | Question |
+| Experiment | Predict before running | Read alongside |
 | --- | --- | --- |
-| Loop and tools | [S01](agent/s01.md) → [S02](agent/s02.md) → [S06](agent/s06.md) → [S07](agent/s07.md) | Who calls the tool, and where a failure returns. |
-| State and graph | [S03](agent/s03.md) → [S04](agent/s04.md) → [S05](agent/s05.md) | How messages merge and the loop becomes edges. |
-| Control | [S08](agent/s08.md) → [S09](agent/s09.md) | Where hooks and approval sit. |
-| Integration | [S10](agent/s10.md) | Which step resume does not repeat. |
+| [S01 · Build a tool loop from an empty reply](agent/s01.md) | Why does inventory lookup continue after an empty reply? | [LC04](langchain/lc04.md) · [LC09](langchain/lc09.md) |
+| [S02 · Give a tool a schema and a receipt](agent/s02.md) | How can one stock function return either a string or a ToolMessage? | [LC09](langchain/lc09.md) · [LC03](langchain/lc03.md) |
+| [S03 · Correct one receipt in message history](agent/s03.md) | A receipt says 7 instead of 8. How can we correct it and keep the question and request? | [LG01](langgraph/lg01.md) · [LG03](langgraph/lg03.md) |
+| [S04 · Route a tool result back to the model](agent/s04.md) | After removing the Python loop, who checks requests and who runs the model again? | [LG04](langgraph/lg04.md) · [LG05](langgraph/lg05.md) |
+| [S05 · Replace the hand-built graph with create_agent](agent/s05.md) | The four messages are identical. What work did the factory take over? | [LC11](langchain/lc11.md) · [LG06](langgraph/lg06.md) |
+| [S06 · Match two receipts to the right products](agent/s06.md) | A7 has 8 units and B2 has 3. What if the receipt for B2 arrives first? | [LG06](langgraph/lg06.md) · [LC11](langchain/lc11.md) |
+| [S07 · Trace three kinds of tool failure](agent/s07.md) | Which errors return to the model when a name is misspelled, an argument is missing or an SKU is absent? | [LC09](langchain/lc09.md) · [LG10](langgraph/lg10.md) |
+| [S08 · Block a lookup at the tool boundary](agent/s08.md) | Both requests have receipts. How can we prove the restricted B2 was never read? | [LC12](langchain/lc12.md) · [LG11](langgraph/lg11.md) |
+| [S09 · Pause for a human decision before execution](agent/s09.md) | Why does a rejected lookup produce a receipt? How does approval continue the original task? | [LG08](langgraph/lg08.md) · [LG09](langgraph/lg09.md) |
+| [S10 · Can approvals rely on an old stock quote?](agent/s10.md) | Three orders see 8 units. If approvals for 2 and then 7 arrive, what should happen to the second order? | [LG09](langgraph/lg09.md) · [LG13](langgraph/lg13.md) |
 
-## Stages
-
-| Stage | Mechanism | Motto | Lines |
-| --- | --- | --- | --- |
-| [S01](agent/s01.md) | Hand-written loop | One loop is enough | 31 |
-| [S02](agent/s02.md) | Bind tool schemas | The model sees the tool first | 53 |
-| [S03](agent/s03.md) | MessagesState merge | The channel merges history | 32 |
-| [S04](agent/s04.md) | Hand-built graph | The loop becomes two edges | 46 |
-| [S05](agent/s05.md) | create_agent assembly | The factory assembles the graph | 36 |
-| [S06](agent/s06.md) | Several calls | Each call runs once | 30 |
-| [S07](agent/s07.md) | Failure boundary | Validation failures return to the model | 38 |
-| [S08](agent/s08.md) | Middleware | Cross-cutting logic stays outside | 45 |
-| [S09](agent/s09.md) | Approval interrupt | The tool has not run at the pause | 43 |
-| [S10](agent/s10.md) | Order approval | Resume does not repeat the lookup | 83 |
-
-The line counts are the stage program lengths.
-
-## Where the deep dives sit
-
-| After | Then read |
-| --- | --- |
-| S02 | [LC09](langchain/lc09.md) |
-| S03 | [LG03](langgraph/lg03.md) |
-| S04 | [LG01](langgraph/lg01.md) · [LG04](langgraph/lg04.md) · [LG05](langgraph/lg05.md) · [LG06](langgraph/lg06.md) |
-| S05 | [LC11](langchain/lc11.md) · [LC12](langchain/lc12.md) · [LC13](langchain/lc13.md) |
-| S08 | [LC12](langchain/lc12.md) |
-| S09 | [LG08](langgraph/lg08.md) · [LG09](langgraph/lg09.md) |
-| S10 | [LG13](langgraph/lg13.md) |
-
-LC01 through LC08, LC10, LG02, LG07 and LG10 through LG12 stay in the contents. They explain composition, invocation, conflicting writes and recovery.
-
-## Compare two stages
+## Compare experiments
 
 ```bash
-python scripts/compare_stages.py s01 s02
+python labs/s01.py
 python scripts/compare_stages.py s04 s05
-python scripts/compare_stages.py s09 s10
+python scripts/trace_lab.py s05
+python scripts/trace_lab.py s10
 ```
 
-S04 and S05 compare the hand-built graph with the factory graph. The loop shape matches. Binding, the state schema and the router come from different places.
+1. S01, S04 and S05 should yield the same four messages. Cover the last line and identify the message proving that the inventory tool produced 8.
+2. Diff S04 and S05. Mark where the conditional edge, tool node and compilation statement disappear. Locate their equivalents inside the factory linked from S05.
+3. Draw three rows for S10. Record stock at the pause, the balance on resumption and the outcome. Explain the difference between the query count and review entries.
+
+## Three routes through the book
+
+- For models and tools, read [LC01](langchain/lc01.md) through [LC13](langchain/lc13.md).
+- For scheduling and recovery, read [LG01](langgraph/lg01.md) through [LG13](langgraph/lg13.md).
+- For a working project first, run [S01](agent/s01.md) through [S10](agent/s10.md) and use the table to investigate unfamiliar breakpoints.

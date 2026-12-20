@@ -6,7 +6,9 @@
 
 Follow an order for two units through a real agent and a resumable graph. Find out why an empty model reply can trigger work, which component calls Python, and what must survive while a human decides.
 
-[Start at the timeline](timeline.md) · [First stage](agent/s01.md) · [Setup](debugging.md) · [Capstone](langgraph/lg13.md)
+[Start reading](langchain/lc01.md) · [Setup](debugging.md) · [Capstone](langgraph/lg13.md)
+
+To build an agent first, follow the [ten-stage timeline](timeline.md) from a [hand-written tool loop](agent/s01.md) to [three approvals competing for stock](agent/s10.md). Each lab runs independently.
 
 ## First run
 
@@ -18,14 +20,10 @@ cd langchain-langgraph-internals
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python scripts/trace_lab.py s01
+python scripts/trace_lab.py lc01
 ```
 
 The [debugging guide](debugging.md) covers Windows and local breakpoints. The framework runs against scripted replies without an API key. The experiments test orchestration and data flow. Provider behavior and production storage require separate tests.
-
-## The main path
-
-Follow the ten [timeline](timeline.md) stages. Each stage adds one mechanism: a hand-written loop, tool binding, message merge, graph scheduling, factory assembly, several calls, the failure boundary, middleware, an approval interrupt, then order approval. After S02 read [LC09](langchain/lc09.md). After S03 read [LG03](langgraph/lg03.md). After S05 read [LC11](langchain/lc11.md).
 
 ## A first chain
 
@@ -60,7 +58,7 @@ assert parser.invoke(message) == chain.invoke(question) == "8"
 
 Change A7 to B2. The prompt changes but the scripted answer remains eight. LC10 makes retrieval depend on SKU and LC11 introduces model-requested tools. LC01 first explains how the two pipe operators build the chain.
 
-## Deep dives · LangChain
+## Part I · LangChain
 
 | Path | Chapters | Checkpoint |
 | --- | --- | --- |
@@ -69,7 +67,7 @@ Change A7 to B2. The prompt changes but the scripted answer remains eight. LC10 
 | Data | [LC08](langchain/lc08.md) → [LC09](langchain/lc09.md) → [LC10](langchain/lc10.md) | Separate schema, identity and evidence. |
 | Agents | [LC11](langchain/lc11.md) → [LC12](langchain/lc12.md) → [LC13](langchain/lc13.md) | Explain the next model turn. |
 
-## Deep dives · LangGraph
+## Part II · LangGraph
 
 | Path | Chapters | Checkpoint |
 | --- | --- | --- |
@@ -99,7 +97,7 @@ Change A7 to B2. The prompt changes but the scripted answer remains eight. LC10 
             final state
 ```
 
-At S05, follow messages. Revisit LC11 after LG05 and place each change in a scheduler step. S09 and LG13 both pause for approval. Routing drives the second model invocation. Recovery drives the second entry into review.
+On the first pass through LC11, follow messages. Revisit after LG05 and place each change in a scheduler step. In LG13 compare the second model invocation with the second entry into review. Routing drives one, recovery drives the other.
 
 ## A repeatable method
 

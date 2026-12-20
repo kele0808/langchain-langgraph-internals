@@ -1,16 +1,15 @@
-"""Print a unified diff between two stage programs."""
-import difflib
+"""Show a unified diff of two runnable inventory experiments."""
+import argparse
+from difflib import unified_diff
 from pathlib import Path
 import sys
 
-root = Path(__file__).resolve().parents[1]
-known = {path.stem for path in (root / "agent").glob("s*.py")}
-if len(sys.argv) != 3 or sys.argv[1] not in known or sys.argv[2] not in known:
-    raise SystemExit("usage: python scripts/compare_stages.py s04 s05")
-left, right = sys.argv[1], sys.argv[2]
-left_lines = (root / "agent" / f"{left}.py").read_text(encoding="utf-8").splitlines()
-right_lines = (root / "agent" / f"{right}.py").read_text(encoding="utf-8").splitlines()
-sys.stdout.writelines(
-    line + "\n"
-    for line in difflib.unified_diff(left_lines, right_lines, fromfile=left, tofile=right, lineterm="")
-)
+labs = Path(__file__).resolve().parents[1] / "labs"
+stages = sorted(p.stem for p in labs.glob("s[0-9][0-9].py"))
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("before", choices=stages)
+parser.add_argument("after", choices=stages)
+args = parser.parse_args()
+paths = [labs / f"{key}.py" for key in (args.before, args.after)]
+lines = [p.read_text(encoding="utf-8").splitlines(keepends=True) for p in paths]
+sys.stdout.writelines(unified_diff(*lines, *(p.name for p in paths)))

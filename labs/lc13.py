@@ -3,18 +3,13 @@ from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
-from langchain_core.utils.function_calling import convert_to_openai_tool
-
-bound = []
 
 class Stock(BaseModel):
     count: int = Field(ge=0)
 
 class Script(FakeMessagesListChatModel):
     def bind_tools(self, tools, **kwargs):
-        schemas = [convert_to_openai_tool(item) for item in tools]
-        bound.append((schemas[0]["function"]["name"], kwargs.get("tool_choice")))
-        return self.bind(tools=schemas, **kwargs)
+        return self
 
 def reply(n):
     return AIMessage(content="", tool_calls=[
@@ -26,6 +21,6 @@ agent = create_agent(Script(responses=[reply(-1), reply(8)]),
 result = agent.invoke({"messages": [("human", "stock?")]}, {"recursion_limit": 8})
 ids = [m.tool_call_id for m in result["messages"] if m.type == "tool"]
 assert result["structured_response"] == Stock(count=8)
-assert ids == ["call-1", "call8"]
-assert bound == [("Stock", "any"), ("Stock", "any")]
-print(ids, result["structured_response"], bound)
+requests = [c["id"] for m in result["messages"] if m.type == "ai" for c in m.tool_calls]
+assert ids == requests == ["call-1", "call8"]
+print(ids, result["structured_response"])

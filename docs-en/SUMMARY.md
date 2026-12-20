@@ -1,21 +1,21 @@
 # Table of contents
 
 * [Start here](README.md)
-* [Timeline](timeline.md)
 * [Debugging and versions](debugging.md)
+* [Agent learning timeline](timeline.md)
 
-## Agent timeline
+## Agent
 
-* [S01 · The loop you write yourself](agent/s01.md)
-* [S02 · Bind the tool schema](agent/s02.md)
-* [S03 · Channel merge](agent/s03.md)
-* [S04 · Hand-built graph](agent/s04.md)
-* [S05 · Factory assembly](agent/s05.md)
-* [S06 · Several calls](agent/s06.md)
-* [S07 · Failure boundary](agent/s07.md)
-* [S08 · Middleware](agent/s08.md)
-* [S09 · Approval interrupt](agent/s09.md)
-* [S10 · Order approval](agent/s10.md)
+* [S01 · Build a tool loop from an empty reply](agent/s01.md)
+* [S02 · Give a tool a schema and a receipt](agent/s02.md)
+* [S03 · Correct one receipt in message history](agent/s03.md)
+* [S04 · Route a tool result back to the model](agent/s04.md)
+* [S05 · Replace the hand-built graph with create_agent](agent/s05.md)
+* [S06 · Match two receipts to the right products](agent/s06.md)
+* [S07 · Trace three kinds of tool failure](agent/s07.md)
+* [S08 · Block a lookup at the tool boundary](agent/s08.md)
+* [S09 · Pause for a human decision before execution](agent/s09.md)
+* [S10 · Can approvals rely on an old stock quote?](agent/s10.md)
 
 ## Part I · LangChain
 

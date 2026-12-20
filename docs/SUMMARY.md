@@ -1,21 +1,21 @@
 # 目录
 
 * [阅读指南](README.md)
-* [时间线](timeline.md)
 * [调试与版本](debugging.md)
+* [智能体学习时间线](timeline.md)
 
-## 时间线
+## Agent
 
-* [S01 · 手写模型与工具循环](agent/s01.md)
-* [S02 · 把工具 schema 绑到模型上](agent/s02.md)
-* [S03 · 消息历史由图通道合并](agent/s03.md)
-* [S04 · 自己编译模型与工具图](agent/s04.md)
-* [S05 · create_agent 编译出同一条循环](agent/s05.md)
-* [S06 · 每个未回答的调用各执行一次](agent/s06.md)
-* [S07 · 分清能回到模型的失败](agent/s07.md)
-* [S08 · 把横切逻辑挂在循环外面](agent/s08.md)
-* [S09 · 工具运行前先等人批准](agent/s09.md)
-* [S10 · 订单审批里复用这条循环](agent/s10.md)
+* [S01 · 从空回复写出工具循环](agent/s01.md)
+* [S02 · 让工具声明参数并返回回执](agent/s02.md)
+* [S03 · 在历史中更正一张回执](agent/s03.md)
+* [S04 · 用两条边接回模型](agent/s04.md)
+* [S05 · 把手写图换成 create_agent](agent/s05.md)
+* [S06 · 在两张回执中找对库存](agent/s06.md)
+* [S07 · 把工具失败分成三条路径](agent/s07.md)
+* [S08 · 在工具入口拦下一次读取](agent/s08.md)
+* [S09 · 让人决定是否执行工具](agent/s09.md)
+* [S10 · 审批时看见的库存还能用吗](agent/s10.md)
 
 ## Part I · LangChain
 
