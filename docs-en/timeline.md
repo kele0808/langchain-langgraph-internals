@@ -2,7 +2,7 @@
 
 <a href="https://kele-1.gitbook.io/kele-docs/timeline" class="button secondary">简体中文</a>
 
-Start with a customer asking how many A7 units are left. The first five labs follow one receipt from a Python list into a compiled graph—you will meet message/tool protocols (LC03/LC09), Runnable pipes and parallel assign (LC01/LC02), and graph edges with superstep writes (LG04/LG05). The next five add multiple requests, access rules and approval, focusing on PUSH tasks (LG06), tool-boundary middleware (LC12/LG11), and interrupt/resume (LG08–LG09/LG13). Each experiment runs standalone without an API key; the prediction column lines up with each chapter’s breakpoint table.
+Start with a customer asking how many A7 units are left. The first five labs follow one receipt from a Python list into a compiled graph—you will meet message/tool protocols (LC03/LC09), Runnable pipes and parallel assign (LC01/LC02), and graph edges with superstep writes (LG04/LG05). The next five add multiple requests, access rules and approval, focusing on PUSH tasks (LG06), tool-boundary middleware (LC12/LG11), and interrupt/resume (LG08–LG09/LG13). Each experiment runs standalone without an API key; the prediction column lines up with each chapter’s breakpoint table. Read source chapters in LC01/LC02 → LG01/LG02 → LG05/LG06 order before jumping ahead.
 
 [Setup and debugging](debugging.md) · [Start with S01](agent/s01.md) · [Reading guide](README.md)
 

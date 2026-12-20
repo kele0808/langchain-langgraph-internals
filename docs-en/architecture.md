@@ -67,6 +67,6 @@ One customer question touches three kinds of objects in code. Keep the layers se
 
 **The agent factory (`langchain.agents`)** registers nodes at compile time. Model nodes remain Runnables; tool nodes expand `tool_calls` into tasks. S05 matches S04’s four messages because the factory recreated conditional edges and `ToolNode`—compare [LC16](langchain/lc16.md) with `prepare_next_tasks` in [LG06](langgraph/lg06.md).
 
-When debugging, ask: **construction or invoke?** Pipe operators run only at construction time. **Inside a superstep or between supersteps?** Concurrent reads in one superstep do not see each other’s writes ([LG05](langgraph/lg05.md)). Pick the layer, then set breakpoints on the matching `~~~src` excerpt.
+When debugging, ask four questions: **construction or invoke?** Pipes do not run steps. **Which step gets `**kwargs`?** Under LC01 only step zero does. **Inside a superstep or after `after_tick`?** Peer writes stay invisible in one superstep ([LG05](langgraph/lg05.md)). **Channel or dict?** Practice object semantics in [LG14](langgraph/lg14.md).
 
-When you need a concrete function, use the permanent links in each chapter's breakpoint table. Pick a route here, then continue with the [timeline](timeline.md) or [LC01](langchain/lc01.md).
+Use permanent links in each breakpoint table; `python scripts/check.py` keeps `~~~src` byte-identical to site-packages. Pick a route, then [timeline](timeline.md) or [LC01](langchain/lc01.md).

@@ -49,7 +49,7 @@ w
 
 LangGraph 上请把断点放在**超步边界**而不是节点函数的第一行：`PregelLoop.after_tick` 里能看到本轮所有 `task.writes` 尚未合并进通道；单步进去某个 worker 线程只看见该任务的局部入参（LG06 的 `read` 只收到 `{i, sku}`）。并发度调高只会改变线程调度顺序，不会改变 LG05 的通道隔离结论——若你看到「同一步两个节点读到不同 x」，先确认自己是在 after_tick 之前观察的。
 
-`scripts/trace_lab.py` 的编号是「函数首次启动」次序，不是调用栈深度。恢复中断后节点会**重入**（LG09），`starts` 可能大于 1 而 `resumes` 仍为 0。关闭生成器迭代（LG12 的 history）不会多算一次启动，这和「没跑到 yield 的协程」是同一套监测语义。
+`scripts/trace_lab.py` 的编号是「函数首次启动」次序，不是调用栈深度。长文的「源码推演」可以慢慢读，但 `~~~src` 块不要手改——`python scripts/check.py` 会与 site-packages 逐字比对。恢复中断后节点会**重入**（LG09），`starts` 可能大于 1 而 `resumes` 仍为 0。关闭生成器迭代（LG12 的 history）不会多算一次启动，这和「没跑到 yield 的协程」是同一套监测语义。
 
 ## 如何读追踪结果
 
