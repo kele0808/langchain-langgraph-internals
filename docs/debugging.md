@@ -1,5 +1,7 @@
 # 调试与版本
 
+<a href="https://kele-1.gitbook.io/kele-docs/en/debugging" class="button secondary">English</a>
+
 ## 把实验跑起来
 
 在项目根目录使用 Python 3.12。脚本需要启用 assert，请勿使用 `-O`。安装依赖需要联网，之后的实验使用本地数据。若你有全局 LangSmith 跟踪设置，请先关闭，以便离线调试。

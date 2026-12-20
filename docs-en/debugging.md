@@ -1,5 +1,7 @@
 # Debugging and versions
 
+<a href="https://kele-1.gitbook.io/kele-docs/debugging" class="button secondary">简体中文</a>
+
 ## Set up
 
 Run from the repository root with Python 3.12 and assertions enabled. Dependency installation requires a connection. The labs use local data and need no model credentials. Disable external tracing if your shell enables it globally.

@@ -1,5 +1,7 @@
 # LangChain × LangGraph 源码精读
 
+<a href="https://kele-1.gitbook.io/kele-docs/en" class="button secondary">English</a>
+
 **从一次 invoke 到 Pregel 调度器** · Python 3.12
 
 顾客要买两件 A7，工具查到八件库存。模型为什么先回一条空消息？谁决定执行查库存的 Python 函数？等人审批的过程中程序可以退出吗？审批通过后，已经查过的库存还会再查一次吗？

@@ -1,5 +1,7 @@
 # LangChain × LangGraph Internals
 
+<a href="https://kele-1.gitbook.io/kele-docs" class="button secondary">简体中文</a>
+
 **From a single invoke to the Pregel scheduler** · Python 3.12
 
 Follow an order for two units through a real agent and a resumable graph. Find out why an empty model reply can trigger work, which component calls Python, and what must survive while a human decides.
