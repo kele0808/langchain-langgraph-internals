@@ -2,9 +2,9 @@
 
 <a href="https://kele-1.gitbook.io/kele-docs/en/architecture" class="button secondary">English</a>
 
-先认包，再认一次 `invoke` 穿过的模块。版本与 commit 见[附录 · 调试与版本](debugging.md)。本书不是 API 大全：每条线都用固定 PyPI 版本里的实现当教材，实验可离线跑，断点地图里的 GitHub 链接锁在同一个 commit 上，避免你对着最新 main 却对不上文中的行号。
+本页是进章前的坐标图，不是任何一章的缩写。没有它，应用线与源码线会把同一现象拆到不同包里，你却不知道该先打开哪一层。用法很短：先认包（谁拥有哪一层），再对照下方某棵 `invoke` 树看一次对外调用穿过哪些模块，最后用衔接表跳到首个源码落点——正文机制仍在各章。版本与 commit 见[附录 · 调试与版本](debugging.md)。本书不是 API 大全：每条线都用固定 PyPI 版本里的实现当教材，实验可离线跑，断点地图里的 GitHub 链接锁在同一个 commit 上，避免你对着最新 main 却对不上文中的行号。
 
-源码章写一个机制时，会在流畅叙述里交代七件事，而不是贴标签清单：为什么要单独抽象它（没有它会坏在哪）、谁实现/谁触发/谁消费、真实实现怎么走、发生在构图/编译/运行/恢复的哪一段、边界与失败路径是否回滚已完成副作用、相对替代方案的取舍，以及上下游契约在整条调用链里的位置。自 [LG18](langgraph/lg18.md)、[LC17](langchain/lc17.md) 与 [LG19](langgraph/lg19.md)–[LG22](langgraph/lg22.md) 起按此补强；更早章节会陆续对齐。
+源码章写一个机制时，会在流畅叙述里交代七件事，而不是贴标签清单：为什么要单独抽象它（没有它会坏在哪）、谁实现/谁触发/谁消费、真实实现怎么走、发生在构图/编译/运行/恢复的哪一段、边界与失败路径是否回滚已完成副作用、相对替代方案的取舍，以及上下游契约在整条调用链里的位置。自 [LG18](langgraph/lg18.md)、[LC17](langchain/lc17.md) 与 [LG19](langgraph/lg19.md)–[LG22](langgraph/lg22.md) 起按此补强；更早章节会陆续对齐。应用线各章用同一套问题收束到库存/审批场景，但不复述包边界——那是本页的职责。
 
 ## 默认阅读路线
 
@@ -27,9 +27,13 @@ Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架
 | `langgraph-checkpoint` | `checkpoint/base/`、`checkpoint/memory/` | Checkpoint 结构与 saver |
 | `langgraph-prebuilt` | `prebuilt/tool_node.py`、`prebuilt/chat_agent_executor.py` | `ToolNode`、`tools_condition`、`create_react_agent` |
 
+读包表时只记所有权，不记函数清单：`langchain_core` 拥有消息/工具/模型抽象；`langchain` 拥有 `create_agent` 与 middleware；`langgraph` 拥有编译与 Pregel 调度；`langgraph-checkpoint` 拥有快照形状与 saver；`langgraph-prebuilt` 拥有 `ToolNode` / `tools_condition` / 旧版 `create_react_agent`。跨包排障先问「现象落在哪一层」，再进对应目录下断点。
+
 `langchain_core` 与具体厂商适配器解耦：LC 章从 `Runnable` 与 `BaseChatModel` 起讲，不绑定 OpenAI SDK。`langchain` 包在 v1 里把智能体工厂收敛到 `agents/factory.py`，middleware 与 HITL 挂在同目录。`langgraph` 负责「有状态、可恢复」的执行核：编译产物是 `Pregel`，不是神秘的 runtime 单例；checkpoint 在独立包里，所以读 LG13/LG17 时要同时打开 `langgraph-checkpoint` 与 `types.py` 里的 `interrupt`。预置 `ToolNode` 故意放在 prebuilt：应用线 S04 起用的节点实现与核心调度分离，方便你对照「图编排」和「工具执行」两个断点集。
 
 ## 一次 invoke 的主调用链
+
+下面四棵树是导航骨架，不是某一章的调用链抄本。选与你当前入口匹配的一棵，顺着缩进问「下一层还在不在同一包」；需要函数级证据时再跳进章内断点地图。LCEL 树对应管道式 `RunnableSequence`；`create_agent` 树区分构建期注册与运行期多 super-step；`create_react_agent` 树仅作 prebuilt 对照；StateGraph/Pregel 树覆盖手写图与工厂图共用的调度核。
 
 ### LCEL 管道
 
@@ -92,4 +96,4 @@ StateGraph.compile
 | `@task` 中断不重跑副作用 | [LG21](langgraph/lg21.md)（entrypoint / CachePolicy） |
 | 同屏多种 stream_mode | [LG22](langgraph/lg22.md)（updates / messages / custom） |
 
-读到具体函数时，用各章「断点地图」里的永久链接跳到固定 commit。先完成本页的路线选择，再进入[时间线](timeline.md)或[LC01](langchain/lc01.md)。
+衔接表只给「现象 → 打开哪一章」，不展开机制正文。读到具体函数时，用各章「断点地图」里的永久链接跳到固定 commit。先完成本页的路线选择，再进入[时间线](timeline.md)或[LC01](langchain/lc01.md)。
