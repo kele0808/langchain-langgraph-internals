@@ -7,8 +7,8 @@
 ## 默认阅读路线
 
 1. **建立直觉**：[S01](agent/s01.md) → [S05](agent/s05.md)（应用线，遇机制再跳源码章）
-2. **LangChain 源码线**：[LC01](langchain/lc01.md) → [LC16](langchain/lc16.md)
-3. **LangGraph 源码线**：[LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md)
+2. **LangChain 源码线**：[LC01](langchain/lc01.md) → [LC17](langchain/lc17.md)
+3. **LangGraph 源码线**：[LG01](langgraph/lg01.md) → [LG22](langgraph/lg22.md)
 4. **综合**：[S06](agent/s06.md) → [S10](agent/s10.md)，并以 [LG13](langgraph/lg13.md) 收束
 
 Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架内部如何实现」。重叠机制以源码章为准，应用章用对照链接跳转。
@@ -21,7 +21,7 @@ Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架
 | --- | --- | --- |
 | `langchain_core` | `runnables/`、`language_models/`、`tools/`、`prompts/` | Runnable 协议、模型与工具抽象 |
 | `langchain` | `agents/factory.py`、`agents/middleware/` | `create_agent` 建图与中间件 |
-| `langgraph` | `graph/`、`pregel/`、`channels/`、`types.py` | StateGraph 编译、Pregel 调度、通道、interrupt |
+| `langgraph` | `graph/`、`pregel/`、`channels/`、`store/`、`func/`、`types.py` | StateGraph 编译、Pregel 调度、通道、Store、Functional API、interrupt |
 | `langgraph-checkpoint` | `checkpoint/base/`、`checkpoint/memory/` | Checkpoint 结构与 saver |
 | `langgraph-prebuilt` | `prebuilt/tool_node.py`、`prebuilt/chat_agent_executor.py` | `ToolNode`、`tools_condition`、`create_react_agent` |
 
@@ -84,5 +84,10 @@ StateGraph.compile
 | 并行两个 stock 调用 | LG06（PUSH/Send）· LC11（工厂发 Send） |
 | `interrupt` 与 `Command(resume=)` | LG08–LG09 · LG17 |
 | 审批后库存不一致 | LG13（checkpoint + 外部状态） |
+| 回调串线 / run_id 树 | [LC17](langchain/lc17.md)（CallbackManager / contextvars） |
+| 跨 thread 长期记忆 | [LG19](langgraph/lg19.md)（BaseStore vs checkpointer） |
+| 多 Agent 交接控制权 | [LG20](langgraph/lg20.md)（Command.PARENT / handoff） |
+| `@task` 中断不重跑副作用 | [LG21](langgraph/lg21.md)（entrypoint / CachePolicy） |
+| 同屏多种 stream_mode | [LG22](langgraph/lg22.md)（updates / messages / custom） |
 
 读到具体函数时，用各章「断点地图」里的永久链接跳到固定 commit。先完成本页的路线选择，再进入[时间线](timeline.md)或[LC01](langchain/lc01.md)。

@@ -22,6 +22,7 @@
 * [LC14 · Runnable protocol and config plumbing](langchain/lc14.md)
 * [LC15 · Bindings, branches, fallbacks and event streams](langchain/lc15.md)
 * [LC16 · How create_agent builds the graph](langchain/lc16.md)
+* [LC17 · Callbacks, tracers, and contextvars](langchain/lc17.md)
 
 ## Part II · LangGraph
 
@@ -43,6 +44,10 @@
 * [LG16 · Checkpoint shape and saver APIs](langgraph/lg16.md)
 * [LG17 · Internals of interrupt and resume writes](langgraph/lg17.md)
 * [LG18 · ReAct with create_react_agent and ToolNode](langgraph/lg18.md)
+* [LG19 · BaseStore long-term memory vs checkpointer](langgraph/lg19.md)
+* [LG20 · Multi-agent handoff and control transfer](langgraph/lg20.md)
+* [LG21 · Functional API and CachePolicy](langgraph/lg21.md)
+* [LG22 · Multi-mode streaming and get_stream_writer](langgraph/lg22.md)
 
 ## Agent · Application track
 

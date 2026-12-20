@@ -22,6 +22,7 @@
 * [LC14 · Runnable 协议全景与配置传递](langchain/lc14.md)
 * [LC15 · 绑定、分支、回退与事件流](langchain/lc15.md)
 * [LC16 · create_agent 如何建图](langchain/lc16.md)
+* [LC17 · Callback、Tracer 与 contextvars](langchain/lc17.md)
 
 ## Part II · LangGraph
 
@@ -43,6 +44,10 @@
 * [LG16 · Checkpoint 结构与 saver 接口](langgraph/lg16.md)
 * [LG17 · interrupt/resume 的内部写入](langgraph/lg17.md)
 * [LG18 · ReAct 与 create_react_agent / ToolNode](langgraph/lg18.md)
+* [LG19 · BaseStore 长期记忆与 Checkpointer 分工](langgraph/lg19.md)
+* [LG20 · 多 Agent Handoff 与控制权交接](langgraph/lg20.md)
+* [LG21 · Functional API 与 CachePolicy](langgraph/lg21.md)
+* [LG22 · 多路 stream_mode 与 get_stream_writer](langgraph/lg22.md)
 
 ## Agent · 应用与调试线
 

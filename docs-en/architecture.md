@@ -7,8 +7,8 @@ Learn the packages first, then follow one `invoke` across modules. Versions and 
 ## Default reading path
 
 1. **Build intuition**: [S01](agent/s01.md) → [S05](agent/s05.md) (application track; jump to source chapters when a mechanism appears)
-2. **LangChain source track**: [LC01](langchain/lc01.md) → [LC16](langchain/lc16.md)
-3. **LangGraph source track**: [LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md)
+2. **LangChain source track**: [LC01](langchain/lc01.md) → [LC17](langchain/lc17.md)
+3. **LangGraph source track**: [LG01](langgraph/lg01.md) → [LG22](langgraph/lg22.md)
 4. **Synthesis**: [S06](agent/s06.md) → [S10](agent/s10.md), closing with [LG13](langgraph/lg13.md)
 
 The agent track answers how to assemble a working agent. The LC / LG tracks answer how the framework implements it. When topics overlap, treat the source chapter as canonical and use cross-links from the application labs.
@@ -21,7 +21,7 @@ If you already ship `create_agent` in production, still run S01–S05 first: the
 | --- | --- | --- |
 | `langchain_core` | `runnables/`, `language_models/`, `tools/`, `prompts/` | Runnable protocol, model and tool abstractions |
 | `langchain` | `agents/factory.py`, `agents/middleware/` | `create_agent` graph build and middleware |
-| `langgraph` | `graph/`, `pregel/`, `channels/`, `types.py` | StateGraph compile, Pregel, channels, interrupt |
+| `langgraph` | `graph/`, `pregel/`, `channels/`, `store/`, `func/`, `types.py` | StateGraph compile, Pregel, channels, Store, Functional API, interrupt |
 | `langgraph-checkpoint` | `checkpoint/base/`, `checkpoint/memory/` | Checkpoint shape and savers |
 | `langgraph-prebuilt` | `prebuilt/tool_node.py`, `prebuilt/chat_agent_executor.py` | `ToolNode`, `tools_condition`, `create_react_agent` |
 
@@ -84,5 +84,10 @@ The ASCII trees are intentional abstractions: one `RunnableSequence.invoke` runs
 | Parallel stock calls | LG06 · LC11 |
 | `interrupt` and `Command(resume=)` | LG08–LG09 · LG17 |
 | Stock inconsistent after approval | LG13 |
+| Callback cross-talk / run_id tree | [LC17](langchain/lc17.md) (CallbackManager / contextvars) |
+| Cross-thread long-term memory | [LG19](langgraph/lg19.md) (BaseStore vs checkpointer) |
+| Multi-agent control handoff | [LG20](langgraph/lg20.md) (Command.PARENT / handoff) |
+| `@task` skips side effects on resume | [LG21](langgraph/lg21.md) (entrypoint / CachePolicy) |
+| Multiple stream_modes in one run | [LG22](langgraph/lg22.md) (updates / messages / custom) |
 
 When you need a concrete function, use the permanent links in each chapter's breakpoint table. Pick a route here, then continue with the [timeline](timeline.md) or [LC01](langchain/lc01.md).
