@@ -3,13 +3,15 @@ from langchain.agents import create_agent
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.tools import tool
+from langchain_core.utils.function_calling import convert_to_openai_tool
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
 
 class Script(FakeMessagesListChatModel):
     def bind_tools(self, tools, **kwargs):
-        return self
+        schemas = [convert_to_openai_tool(item) for item in tools]
+        return self.bind(tools=schemas, **kwargs)
 
 reads, ledger = [], {}
 
@@ -34,8 +36,7 @@ def inspect_stock(s):
     model = Script(responses=[ask, AIMessage(content="done")])
     agent = create_agent(model, tools=[stock])
     messages = agent.invoke({"messages": [("human", s["sku"])]})["messages"]
-    answer = messages[-2]
-    assert answer.type == "tool" and answer.tool_call_id == "t1"
+    answer = next(m for m in messages if m.type == "tool" and m.tool_call_id == "t1")
     return {"available": int(answer.content)}
 
 def review(s):
