@@ -1,0 +1,19 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: kele Docs
+  structure:
+    - type: space
+      key: space-1
+      title: 简体中文
+      path: documentation
+      default: true
+      content:
+        directory: ./docs
+        language: zh
+    - type: space
+      key: space-en
+      title: English
+      path: en
+      content:
+        directory: ./docs-en
+        language: en

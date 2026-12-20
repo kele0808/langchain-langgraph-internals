@@ -26,6 +26,10 @@ main{margin-left:var(--rail);padding:0 clamp(22px,5vw,86px) 90px}
 article,.top{max-width:850px;margin:auto}
 .top{display:flex;align-items:center;justify-content:space-between;height:66px;border-bottom:1px solid var(--edge);font-size:13px;color:var(--muted)}
 #menu{display:none}
+#language{border:1px solid var(--brand);color:var(--brand);padding:5px 14px;font-weight:650;border-radius:8px;text-decoration:none}
+#language:hover{background:var(--tint)}
+.top{position:sticky;top:0;background:var(--paper);z-index:1}
+@media print{#language{display:none}}
 h1{font-size:clamp(27px,3.1vw,42px);line-height:1.3;letter-spacing:-.03em;margin:1.05em 0 .35em}
 h2{font-size:22px;margin:1.75em 0 .6em;line-height:1.45}
 p,li{overflow-wrap:anywhere}
@@ -56,11 +60,11 @@ hr{border:0;border-top:1px solid var(--edge);margin-top:36px}
 <div id="progress"></div>
 <aside>
 <header><div class="kicker">PYTHON 3.12 / 源码精读</div><a class="brand" href="#README">LangChain × LangGraph</a>
-<input type="search" id="search" placeholder="搜索全文 · Search chapters" aria-label="搜索全文"></header>
-<nav><!--links--><p hidden id="empty">没有匹配章节 · No results</p></nav>
+<input type="search" id="search" placeholder="搜索全文" aria-label="搜索全文"></header>
+<nav><!--links--><p hidden id="empty">没有匹配章节</p></nav>
 </aside>
 <main>
-<div class="top"><button id="menu">☰ 目录</button><span class="kicker">SOURCE READING / 中英双语</span><span id="chapter"></span></div>
+<div class="top"><button id="menu">☰ 目录</button><span id="chapter"></span><a id="language" href="#en-README" lang="en">English</a></div>
 <!--articles-->
 </main>
 <script>
@@ -73,21 +77,40 @@ function progress(){
  const h=document.documentElement.scrollHeight-innerHeight;
  $('#progress').style.width=(h>0 ? Math.min(scrollY/h,1)*100 : 0)+'%';
 }
+let prefix='';
 function display(){
  let i=pages.findIndex(p=>p.id===location.hash.slice(1));
  if(i<0)i=0;
  pages.forEach((p,j)=>p.hidden=i!==j);
  links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('#chapter').textContent=(i+1)+' / '+pages.length+'  ·  '+pages[i].id.toUpperCase();
- document.title=pages[i].querySelector('h1').textContent+' | 源码精读';
+ prefix=links[i].dataset.prefix;
+ const english=prefix==='en-';
+ const key=pages[i].id.slice(prefix.length);
+ document.documentElement.lang=english?'en':'zh-Hans';
+ const switcher=$('#language');
+ switcher.href='#'+(english?'':'en-')+key;
+ switcher.textContent=english?'简体中文':'English';
+ switcher.lang=english?'zh-Hans':'en';
+ switcher.hreflang=switcher.lang;
+ $('.brand').href='#'+prefix+'README';
+ $('header .kicker').textContent='PYTHON 3.12 / '+(english?'INTERNALS':'源码精读');
+ $('#menu').textContent=english?'☰ Menu':'☰ 目录';
+ search.placeholder=english?'Search chapters':'搜索全文';
+ search.setAttribute('aria-label',search.placeholder);
+ $('#empty').textContent=english?'No results':'没有匹配章节';
+ const number=i%(pages.length/2);
+ $('#chapter').textContent=number<2?(english?'Guide':'阅读指南'):(number-1)+' / 26  ·  '+key.toUpperCase();
+ document.title=pages[i].querySelector('h1').textContent+' | LangChain × LangGraph';
+ search.value='';
+ filter();
  document.body.classList.remove('open');
  links[i].scrollIntoView({block:'nearest'});
  window.scrollTo(0,0);progress();
 }
 function filter(){
  const q=search.value.trim().toLowerCase();
- links.forEach((a,i)=>a.hidden=!texts[i].includes(q));
- document.querySelectorAll('nav h3').forEach(h=>h.hidden=!!q);
+ links.forEach((a,i)=>a.hidden=a.dataset.prefix!==prefix||!texts[i].includes(q));
+ document.querySelectorAll('nav h3').forEach(h=>h.hidden=h.dataset.prefix!==prefix||!!q);
  $('#empty').hidden=links.some(a=>!a.hidden);
 }
 search.addEventListener('input',filter);
