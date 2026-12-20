@@ -14,8 +14,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
 export LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false
-python labs/lc01.py
-python scripts/trace_lab.py lc01
+python agent/s01.py
+python scripts/trace_lab.py s01
 ```
 
 Windows PowerShell 下可以替换环境创建和激活命令。On Windows PowerShell use the following setup commands.
@@ -26,7 +26,7 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements.txt
 $env:LANGSMITH_TRACING = "false"
 $env:LANGCHAIN_TRACING_V2 = "false"
-python scripts/trace_lab.py lc01
+python scripts/trace_lab.py s01
 ```
 
 ## 第一次下断点 · Your first breakpoint
@@ -53,9 +53,9 @@ Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on ea
 
 ## 如何读追踪结果 · Reading a trace
 
-`scripts/points.json` 保存每章选择的函数、永久链接和本地首条语句位置。`trace_lab.py` 用 Python profile 回调记录函数进入事件，包括新线程。它只按首次出现去重，编号不是调用深度、次数或耗时。生成器可能被多次恢复。标为 Extra 的位置是延伸阅读，如同步分支或被子类重写的基类方法。完整调用栈以调试器为准。请只对实验使用该追踪脚本。
+`scripts/points.json` 和 `scripts/stages.json` 保存每章选择的函数、永久链接和本地语句位置。`trace_lab.py` 用 Python profile 回调记录函数进入事件，包括新线程。编号是首次进入的顺序，行末的 `xN` 是调用次数。次数不是调用深度或耗时。生成器可能被多次恢复。标为 Extra 的位置是延伸阅读。完整调用栈以调试器为准。请只对实验使用该追踪脚本。
 
-The trace records first entries among selected functions, including new Python threads. Numbers indicate observation order, not nesting, invocation count or latency. Generators may resume many times. Extra rows cover alternative paths. Inspect a debugger stack to establish caller relationships.
+The trace records selected functions, including new Python threads. The number is first-entry order, and `xN` is the call count. The count is not nesting depth or latency. Generators may resume many times. Extra rows cover alternative paths. Inspect a debugger stack to establish caller relationships.
 
 ## 固定源码 · Source snapshots
 

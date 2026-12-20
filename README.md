@@ -2,11 +2,11 @@
 
 **From a single `invoke` to the Pregel scheduler** · Python 3.12 · 中文 / English
 
-[阅读路线 · Roadmap](docs/README.md) · [双语目录 · Contents](docs/SUMMARY.md) · [调试指南 · Debugging](docs/debugging.md) · [第一章 · Start reading](docs/langchain/lc01.md)
+[时间线 · Timeline](docs/timeline.md) · [阅读路线 · Roadmap](docs/README.md) · [双语目录 · Contents](docs/SUMMARY.md) · [调试指南 · Debugging](docs/debugging.md) · [第一站 · Start](docs/agent/s01.md)
 
-从一条库存查询出发，读懂模型调用、工具分派和状态提交，最后亲手恢复一个等待人工审批的订单。所有实验都使用真实框架，模型回复由本地脚本给出。安装后无需 API Key。
+从一条库存查询出发，按十站时间线读懂模型循环、工具绑定、消息合并和图调度，最后恢复一个等待人工审批的订单。所有实验都使用真实框架，模型回复由本地脚本给出。安装后无需 API Key。
 
-Trace an inventory query from its first model call to a resumable approval workflow. The labs run the actual libraries with deterministic local responses. No provider account is required.
+Follow one inventory lookup through a ten-stage timeline: the model loop, tool binding, message merging and graph scheduling, then a resumable approval. The labs run the actual libraries with deterministic local responses. No provider account is required.
 
 ## 运行实验 · Run the labs
 
@@ -16,7 +16,8 @@ cd langchain-langgraph-internals
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python labs/lc01.py
+python agent/s01.py
+python agent/s05.py
 python labs/lg05.py
 ```
 
@@ -24,21 +25,22 @@ Windows PowerShell 用户用 `py -3.12 -m venv .venv` 和 `.\.venv\Scripts\Activ
 
 The examples target LangChain 1.7.0, langchain-core 1.9.5, LangGraph 1.3.5, langgraph-prebuilt 1.2.0 and langgraph-checkpoint 4.4.1.
 
-- [LangChain 实验 · LC01–LC13](labs/lc01.py) · Runnable → LCEL → models → tools → agents
-- [LangGraph 实验 · LG01–LG13](labs/lg01.py) · StateGraph → Pregel → persistence → approval
+- [主线 · S01–S10](agent/s01.py) · loop → bind tools → MessagesState → create_agent → approval
+- [LangChain 深读 · LC01–LC13](labs/lc01.py) · Runnable → LCEL → models → tools → agents
+- [LangGraph 深读 · LG01–LG13](labs/lg01.py) · StateGraph → Pregel → persistence → approval
 - [全部脚本 · All labs](labs/)
 
 ## 追踪和验证 · Trace and verify
 
 ```bash
-python scripts/trace_lab.py lc11
-python scripts/trace_lab.py lg05
+python scripts/trace_lab.py s05
+python scripts/compare_stages.py s04 s05
 python scripts/check.py
 ```
 
-每章包含完整实验、实测顺序、固定提交的源码链接、断点变量和带解答的练习。检查脚本核对本地链接、代码块、安装包函数行号和全部实验输出。
+每章先给出固定版本的源码摘录，再给出完整实验、带调用次数的追踪、断点变量和带解答的练习。检查脚本核对本地链接、代码块、源码摘录、安装包函数行号、追踪行和全部实验输出。
 
-Each chapter includes a lab, an observed trace, pinned source links, watch expressions and a worked exercise. The check script tests local links, embedded code, installed function ranges and the output of every lab.
+Each chapter quotes pinned source, then gives a lab, a trace with call counts, watch expressions and a worked exercise. The check script tests local links, embedded code, quoted source, installed function ranges, trace lines and the output of every lab.
 
 ## GitBook 和离线阅读 · GitBook and offline reading
 

@@ -13,8 +13,9 @@ articles = []
 for title, rel in chapters:
     path = docs / rel
     key = path.stem
-    if key in ("lc01", "lg01"):
-        links.append("<h3>" + ("01  /  LangChain" if key == "lc01" else "02  /  LangGraph") + "</h3>")
+    if key in ("s01", "lc01", "lg01"):
+        heading = {"s01": "01  /  Timeline", "lc01": "02  /  LangChain", "lg01": "03  /  LangGraph"}[key]
+        links.append("<h3>" + heading + "</h3>")
     label = escape(title).replace(" / ", "<small>")
     if "<small>" in label:
         label += "</small>"

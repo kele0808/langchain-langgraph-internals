@@ -78,7 +78,7 @@ function display(){
  if(i<0)i=0;
  pages.forEach((p,j)=>p.hidden=i!==j);
  links.forEach((a,j)=>{if(i===j)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- $('#chapter').textContent=i<2?'阅读指南 · Guide':(i-1)+' / 26  ·  '+pages[i].id.toUpperCase();
+ $('#chapter').textContent=(i+1)+' / '+pages.length+'  ·  '+pages[i].id.toUpperCase();
  document.title=pages[i].querySelector('h1').textContent+' | 源码精读';
  document.body.classList.remove('open');
  links[i].scrollIntoView({block:'nearest'});

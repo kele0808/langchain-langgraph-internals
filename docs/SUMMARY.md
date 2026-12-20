@@ -1,7 +1,21 @@
 # Table of contents
 
 * [阅读指南 · Start here](README.md)
+* [时间线 · Agent timeline](timeline.md)
 * [调试与版本 · Debugging and versions](debugging.md)
+
+## Agent timeline
+
+* [S01 · 手写模型与工具循环 / The loop you write yourself](agent/s01.md)
+* [S02 · 把工具 schema 绑到模型上 / Bind the tool schema](agent/s02.md)
+* [S03 · 消息历史由图通道合并 / Channel merge](agent/s03.md)
+* [S04 · 自己编译模型与工具图 / Hand-built graph](agent/s04.md)
+* [S05 · create_agent 编译出同一条循环 / Factory assembly](agent/s05.md)
+* [S06 · 每个未回答的调用各执行一次 / Several calls](agent/s06.md)
+* [S07 · 分清能回到模型的失败 / Failure boundary](agent/s07.md)
+* [S08 · 把横切逻辑挂在循环外面 / Middleware](agent/s08.md)
+* [S09 · 工具运行前先等人批准 / Approval interrupt](agent/s09.md)
+* [S10 · 订单审批里复用这条循环 / Order approval](agent/s10.md)
 
 ## Part I · LangChain
 
