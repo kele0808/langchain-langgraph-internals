@@ -14,12 +14,14 @@ cd langchain-langgraph-internals
 python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+python labs/s01.py
 python labs/lc01.py
 python labs/lg05.py
 ```
 
 For Windows PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`.
 
+- [Agent learning timeline](docs-en/timeline.md) · From a manual tool loop to resuming three orders
 - [LangChain, chapter one](docs-en/langchain/lc01.md) · From runnables to agents
 - [LangGraph, chapter one](docs-en/langgraph/lg01.md) · From StateGraph to resumable approvals
 - [All scripts](labs/)
@@ -27,15 +29,17 @@ For Windows PowerShell use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activat
 ## Trace and verify
 
 ```bash
+python scripts/compare_stages.py s04 s05
+python scripts/trace_lab.py s09
 python scripts/trace_lab.py lc11
 python scripts/trace_lab.py lg05
 python scripts/check.py
 ```
 
-The checker verifies language button destinations, code blocks and source links in both editions. It runs all 26 labs and checks their output.
+The checker verifies language button destinations, code blocks and source links in both editions. It runs all 36 labs, checks output and start/resume counts, and validates the breakpoint tables against the recorded first entries.
 
 ## Publishing and offline reading
 
 GitBook syncs `main` through `gitbook-docs.yaml`. The default Chinese edition lives in `docs/` and English in `docs-en/`. Keep chapter IDs and relative paths aligned when adding pages.
 
-Install [Pandoc 3](https://pandoc.org/installing.html), run `python scripts/build_reader.py` and open `book.html`. The language button at the top right switches the current chapter. Full-text search covers the active language. Source links require an internet connection.
+Install [Pandoc 3](https://pandoc.org/installing.html), run `python scripts/build_reader.py` and open `book.html`. The language button at the top right switches the current chapter. Full-text search covers the active language. Lab links download embedded scripts. Upstream source links require an internet connection.

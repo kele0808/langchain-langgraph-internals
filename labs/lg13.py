@@ -34,8 +34,9 @@ def inspect_stock(s):
     model = Script(responses=[ask, AIMessage(content="done")])
     agent = create_agent(model, tools=[stock])
     messages = agent.invoke({"messages": [("human", s["sku"])]})["messages"]
-    answer = messages[-2]
-    assert answer.type == "tool" and answer.tool_call_id == "t1"
+    key = ask.tool_calls[0]["id"]
+    answer, = [m for m in messages if m.type == "tool" and m.tool_call_id == key]
+    assert answer.name == "stock" and answer.status == "success"
     return {"available": int(answer.content)}
 
 def review(s):

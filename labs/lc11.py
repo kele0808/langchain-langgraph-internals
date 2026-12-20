@@ -20,5 +20,7 @@ agent = create_agent(model, tools=[stock])
 result = agent.invoke({"messages": [("human", "A7?")]}, {"recursion_limit": 8})
 msgs = result["messages"]
 assert [m.type for m in msgs] == ["human", "ai", "tool", "ai"]
-assert msgs[2].tool_call_id == "c1" and msgs[2].content == "8"
+key = ask.tool_calls[0]["id"]
+receipt, = [m for m in msgs if m.type == "tool" and m.tool_call_id == key]
+assert (receipt.name, receipt.status, receipt.content) == ("stock", "success", "8")
 print(type(agent).__name__, [(m.type, m.content) for m in msgs])

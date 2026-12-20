@@ -8,6 +8,8 @@ Follow an order for two units through a real agent and a resumable graph. Find o
 
 [Start reading](langchain/lc01.md) · [Setup](debugging.md) · [Capstone](langgraph/lg13.md)
 
+To build an agent first, follow the [ten-stage timeline](timeline.md) from a [hand-written tool loop](agent/s01.md) to [three approvals competing for stock](agent/s10.md). Each lab runs independently.
+
 ## First run
 
 Basic familiarity with Python functions, classes and dictionaries is sufficient to begin. For generators, distinguish creation from iteration. For decorators, inspect the object created at definition time before tracing invocation.

@@ -21,5 +21,6 @@ agent = create_agent(Script(responses=[reply(-1), reply(8)]),
 result = agent.invoke({"messages": [("human", "stock?")]}, {"recursion_limit": 8})
 ids = [m.tool_call_id for m in result["messages"] if m.type == "tool"]
 assert result["structured_response"] == Stock(count=8)
-assert ids == ["call-1", "call8"]
+requests = [c["id"] for m in result["messages"] if m.type == "ai" for c in m.tool_calls]
+assert ids == requests == ["call-1", "call8"]
 print(ids, result["structured_response"])

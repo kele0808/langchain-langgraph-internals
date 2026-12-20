@@ -49,7 +49,22 @@ Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on ea
 
 ## Reading a trace
 
-The trace records first entries among selected functions, including new Python threads. Numbers indicate observation order, not nesting, invocation count or latency. Generators may resume many times. Extra rows cover alternative paths. Inspect a debugger stack to establish caller relationships.
+`scripts/points.json` stores the target functions, permanent source links and local breakpoints. Python 3.12’s `sys.monitoring` observes the main and worker threads in the interpreter. The script prints lab output first and then summarizes functions in first-entry order. Numbers do not encode call depth. An Extra row marks a function that did not run.
+
+| Column | Event | Interpretation |
+| --- | --- | --- |
+| `starts` | `PY_START` | Execution of the function body begins. Creating a generator without iterating it adds nothing. |
+| `resumes` | `PY_RESUME` | Normal continuation after suspension. Exception injection uses `PY_THROW` and is excluded. |
+
+Check [LC05](langchain/lc05.md). Two pipelines each consume abc. The model’s `_stream` starts twice and resumes after each of three yields per run, six resumptions in all. In [LG12](langgraph/lg12.md) iteration stops at the desired record. Closing the generator adds no start. When a workflow resumes in [S09](agent/s09.md), a node may run from the beginning. Watch the starts column.
+
+```bash
+python scripts/compare_stages.py s04 s05
+python scripts/trace_lab.py s09
+python scripts/check.py
+```
+
+The full check compares lab output and counts. First-entry order across threads may vary, so live traces are compared by function. Inspect a debugger stack to establish caller relationships.
 
 ## Source snapshots
 
