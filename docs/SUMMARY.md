@@ -18,3 +18,19 @@
 * [LC11 · 拆开 create_agent 的工具循环 / Opening the agent loop](langchain/lc11.md)
 * [LC12 · 中间件的洋葱顺序 / Middleware nesting and graph hooks](langchain/lc12.md)
 * [LC13 · 结构化响应如何自我修正 / Retrying structured responses](langchain/lc13.md)
+
+## Part II · LangGraph
+
+* [LG01 · 从类型声明到可执行图 / Compiling a graph](langgraph/lg01.md)
+* [LG02 · 同一轮的两个写入 / Concurrent writes and reducers](langgraph/lg02.md)
+* [LG03 · 消息的身份、替换与删除 / Message identity and deletion](langgraph/lg03.md)
+* [LG04 · 静态边、条件边与 Command / Static edges, branches and commands](langgraph/lg04.md)
+* [LG05 · 深入 Pregel 的一轮调度 / A superstep inside Pregel](langgraph/lg05.md)
+* [LG06 · 动态分发与归并 / Dynamic fan-out with Send](langgraph/lg06.md)
+* [LG07 · 从事件还原图状态 / Reading a graph event stream](langgraph/lg07.md)
+* [LG08 · 检查点里有什么 / Anatomy of a checkpoint](langgraph/lg08.md)
+* [LG09 · 中断后从哪里继续 / Resuming an interrupt](langgraph/lg09.md)
+* [LG10 · 失败重试与待提交写入 / Retries and pending writes](langgraph/lg10.md)
+* [LG11 · 父图、子图与运行上下文 / Subgraphs and runtime context](langgraph/lg11.md)
+* [LG12 · 从历史检查点分叉 / Forking a saved execution](langgraph/lg12.md)
+* [LG13 · 结课实战 · 库存查询与订单审批 / Capstone · Inventory and approval](langgraph/lg13.md)
