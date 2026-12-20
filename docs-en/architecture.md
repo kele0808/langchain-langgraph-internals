@@ -4,6 +4,8 @@
 
 Learn the packages first, then follow one `invoke` across modules. Versions and commits live in the [debugging appendix](debugging.md). This book is not an API catalog: each track teaches against pinned PyPI builds, labs run offline, and breakpoint tables link to fixed commits so line numbers stay aligned with the text.
 
+When a source chapter explains a mechanism, the walkthrough folds in seven questions as ordinary engineer prose—not a labeled checklist: why the abstraction exists (what breaks without it), who implements / triggers / consumes it, how the real code works, when it runs in graph-build / compile / runtime / resume, what fails and whether completed side effects roll back, what trade-offs beat the alternatives, and where it sits in the upstream/downstream call chain. [LG18](langgraph/lg18.md), [LC17](langchain/lc17.md), and [LG19](langgraph/lg19.md)–[LG22](langgraph/lg22.md) follow this bar; earlier chapters catch up over time.
+
 ## Default reading path
 
 1. **Build intuition**: [S01](agent/s01.md) → [S05](agent/s05.md) (application track; jump to source chapters when a mechanism appears)
