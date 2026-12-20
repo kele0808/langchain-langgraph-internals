@@ -2,7 +2,7 @@
 
 <a href="https://kele-1.gitbook.io/kele-docs/en/timeline" class="button secondary">English</a>
 
-从顾客的一句「A7 还有几件？」开始。前五站追踪同一张回执怎样从 Python 列表走进编译图。后五站把查询放到有多个请求、访问限制和人工审批的订单里。每站都能单独运行，不需要 API 密钥。
+从顾客的一句「A7 还有几件？」开始。前五站追踪同一张回执怎样从 Python 列表走进编译图——你会反复看到三类源码机制：**消息列表与工具协议**（LC03/LC09）、**Runnable 管道与并行 assign**（LC01/LC02）、**图上的边与超步写入**（LG04/LG05）。后五站把查询放到有多个请求、访问限制和人工审批的订单里，重点换成 **PUSH 任务**（LG06）、**工具边界中间件**（LC12/LG11）与 **interrupt/resume**（LG08–LG09/LG13）。每站都能单独运行，不需要 API 密钥；预测列里的问题刻意对准对应章节的断点表。
 
 [安装与调试](debugging.md) · [从第一站开始](agent/s01.md) · [回到阅读指南](README.md)
 

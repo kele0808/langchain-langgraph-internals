@@ -57,4 +57,16 @@ StateGraph.compile
          checkpointer.put  (per durability)
 ```
 
+## 三条线如何叠在一起
+
+顾客一句「A7 还有几件？」在代码里会同时经过三类对象，别把它们混成一层 API。
+
+**LangChain（`langchain_core`）**负责把「可调用单元」说清楚：`RunnableSequence.invoke` 按步传递 Python 值；`assign` / `RunnableParallel` 决定 dict 何时分叉、何时合并；聊天模型把 `list[BaseMessage]` 收成 `PromptValue` 再进适配器。应用章 S01 的手写循环在这里落地——消息形状见 [LC09](langchain/lc09.md)，绑定与回退见 [LC15](langchain/lc15.md)。
+
+**LangGraph（`langgraph`）**把「一步里谁跑、谁看得见状态」制度化：`PregelLoop.tick` 选定超步任务，节点写入在 `after_tick` 才进通道；`Send` 与 `branch:to:` 是两套调度词汇，静态边与 `Command.goto` 可以并存（[LG04](langgraph/lg04.md)）。中断与恢复改的是 checkpoint 与 `scratchpad`（[LG09](langgraph/lg09.md)），不是简单 try/except。
+
+**Agent 工厂（`langchain.agents`）**在编译期往图里塞节点：模型节点本质仍是 Runnable，工具节点把 `tool_calls` 摊成任务。S05 与 S04 输出相同四条消息，差别在于条件边和 `ToolNode` 是否手写——对照 [LC16](langchain/lc16.md) 与 [LG06](langgraph/lg06.md) 的 `prepare_next_tasks`。
+
+调试时先回答两个问题：**当前是构造期还是 invoke 期？** 管道上的 `|` 只属于构造期；**当前是超步内还是超步之间？** 同超步的并发读不会看到彼此的写入（[LG05](langgraph/lg05.md)）。确认层级后再打开对应章的 `~~~src` 断点。
+
 读到具体函数时，用各章「断点地图」里的永久链接跳到固定 commit。先完成本页的路线选择，再进入[时间线](timeline.md)或[LC01](langchain/lc01.md)。

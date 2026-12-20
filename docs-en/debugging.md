@@ -45,7 +45,11 @@ p repr(input)
 w
 ```
 
-Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on each pass. The lab invokes the chain again for printing. For worker threads use a thread-aware debugger with library stepping enabled, or inspect pending writes on the main thread in `after_tick`.
+Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on each pass. The lab invokes the chain again for printing.
+
+On LangGraph, favor breakpoints on **superstep boundaries**: in `PregelLoop.after_tick` you see every `task.writes` before channels merge; inside a worker you only get that task’s input (LG06 `read` receives `{i, sku}`). Raising concurrency reorders threads, not LG05 channel isolation—if two nodes disagree on `x` within one step, you are probably inspecting before `after_tick`.
+
+Trace numbers mark **first function entry**, not stack depth. After an interrupt resume (LG09), nodes re-enter from the top, so `starts` may exceed one while `resumes` stays zero. Closing a generator iteration (LG12 history) does not add a start, matching the monitoring rules for unconsumed generators.
 
 ## Reading a trace
 

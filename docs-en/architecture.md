@@ -57,4 +57,16 @@ StateGraph.compile
          checkpointer.put  (per durability)
 ```
 
+## How the three tracks stack
+
+One customer question touches three kinds of objects in code. Keep the layers separate.
+
+**LangChain (`langchain_core`)** defines callable units: `RunnableSequence.invoke` threads plain Python values; `assign` and `RunnableParallel` decide when dicts fork or merge; chat models fold `list[BaseMessage]` into `PromptValue` before an adapter runs. The hand-built loop in S01 lives here—message shapes in [LC09](langchain/lc09.md), binding and fallbacks in [LC15](langchain/lc15.md).
+
+**LangGraph (`langgraph`)** schedules work and visibility per superstep: `PregelLoop.tick` picks tasks, and node writes land in channels only after `after_tick`. `Send` and `branch:to:` are different scheduling verbs; static edges can coexist with `Command.goto` ([LG04](langgraph/lg04.md)). Interrupts change checkpoints and scratchpads ([LG09](langgraph/lg09.md)), not a simple try/except around nodes.
+
+**The agent factory (`langchain.agents`)** registers nodes at compile time. Model nodes remain Runnables; tool nodes expand `tool_calls` into tasks. S05 matches S04’s four messages because the factory recreated conditional edges and `ToolNode`—compare [LC16](langchain/lc16.md) with `prepare_next_tasks` in [LG06](langgraph/lg06.md).
+
+When debugging, ask: **construction or invoke?** Pipe operators run only at construction time. **Inside a superstep or between supersteps?** Concurrent reads in one superstep do not see each other’s writes ([LG05](langgraph/lg05.md)). Pick the layer, then set breakpoints on the matching `~~~src` excerpt.
+
 When you need a concrete function, use the permanent links in each chapter's breakpoint table. Pick a route here, then continue with the [timeline](timeline.md) or [LC01](langchain/lc01.md).
