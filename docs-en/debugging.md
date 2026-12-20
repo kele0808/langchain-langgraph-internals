@@ -14,8 +14,8 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 python -m pip check
 export LANGSMITH_TRACING=false LANGCHAIN_TRACING_V2=false
-python labs/lc01.py
-python scripts/trace_lab.py lc01
+python agent/s01.py
+python scripts/trace_lab.py s01
 ```
 
 On Windows PowerShell use the following setup commands.
@@ -26,7 +26,7 @@ py -3.12 -m venv .venv
 python -m pip install -r requirements.txt
 $env:LANGSMITH_TRACING = "false"
 $env:LANGCHAIN_TRACING_V2 = "false"
-python scripts/trace_lab.py lc01
+python scripts/trace_lab.py s01
 ```
 
 ## Your first breakpoint
@@ -49,7 +49,7 @@ Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on ea
 
 ## Reading a trace
 
-The trace records first entries among selected functions, including new Python threads. Numbers indicate observation order, not nesting, invocation count or latency. Generators may resume many times. Extra rows cover alternative paths. Inspect a debugger stack to establish caller relationships.
+The trace records selected functions, including new Python threads. The number is first-entry order, and `xN` is the call count. The count is not nesting depth or latency. Generators may resume many times. Extra rows cover alternative paths. Inspect a debugger stack to establish caller relationships.
 
 ## Source snapshots
 

@@ -15,8 +15,8 @@ for prefix, folder in [("", "docs"), ("en-", "docs-en")]:
     for title, rel in chapters:
         path = docs / rel
         key = prefix + path.stem
-        if path.stem in ("lc01", "lg01"):
-            name = "01  /  LangChain" if path.stem == "lc01" else "02  /  LangGraph"
+        if path.stem in ("s01", "lc01", "lg01"):
+            name = {"s01": "01  /  Timeline", "lc01": "02  /  LangChain", "lg01": "03  /  LangGraph"}[path.stem]
             links.append(f'<h3 data-prefix="{prefix}">{name}</h3>')
         links.append(f'<a href="#{key}" data-prefix="{prefix}">{escape(title)}</a>')
         pages.append((path, prefix, key))

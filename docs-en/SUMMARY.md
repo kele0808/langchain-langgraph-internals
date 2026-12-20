@@ -1,7 +1,21 @@
 # Table of contents
 
 * [Start here](README.md)
+* [Timeline](timeline.md)
 * [Debugging and versions](debugging.md)
+
+## Agent timeline
+
+* [S01 · The loop you write yourself](agent/s01.md)
+* [S02 · Bind the tool schema](agent/s02.md)
+* [S03 · Channel merge](agent/s03.md)
+* [S04 · Hand-built graph](agent/s04.md)
+* [S05 · Factory assembly](agent/s05.md)
+* [S06 · Several calls](agent/s06.md)
+* [S07 · Failure boundary](agent/s07.md)
+* [S08 · Middleware](agent/s08.md)
+* [S09 · Approval interrupt](agent/s09.md)
+* [S10 · Order approval](agent/s10.md)
 
 ## Part I · LangChain
 
