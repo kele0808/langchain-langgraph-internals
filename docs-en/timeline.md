@@ -2,7 +2,9 @@
 
 <a href="https://kele-1.gitbook.io/kele-docs/timeline" class="button secondary">简体中文</a>
 
-Start with a customer asking how many A7 units are left. The first five labs follow one receipt from a Python list into a compiled graph—you will meet message/tool protocols (LC03/LC09), Runnable pipes and parallel assign (LC01/LC02), and graph edges with superstep writes (LG04/LG05). The next five add multiple requests, access rules and approval, focusing on PUSH tasks (LG06), tool-boundary middleware (LC12/LG11), and interrupt/resume (LG08–LG09/LG13). Each experiment runs standalone without an API key; the prediction column lines up with each chapter’s breakpoint table. Read source chapters in LC01/LC02 → LG01/LG02 → LG05/LG06 order before jumping ahead.
+Start with a customer asking how many A7 units are left. The first five labs follow one receipt from a Python list into a compiled graph. The next five add multiple requests, access rules and approval to an order. Each experiment runs independently without an API key; fake models and in-memory checkpointers keep the variables on message shape and scheduling so you can match traces to breakpoint tables.
+
+The timeline is not a mandatory reading order: pick the row that matches your production pain (for example “why is there a ToolMessage after rejection?” → S09), then use “Read alongside” for LC/LG. The default path still recommends S01→S05 for a runnable loop, parallel source tracks, then S06→S10 for concurrency, errors, interception, humans and stock contention.
 
 [Setup and debugging](debugging.md) · [Start with S01](agent/s01.md) · [Reading guide](README.md)
 
@@ -30,9 +32,10 @@ python scripts/trace_lab.py s05
 python scripts/trace_lab.py s10
 ```
 
-1. S01, S04 and S05 should yield the same four messages. Cover the last line and identify the message proving that the inventory tool produced 8.
-2. Diff S04 and S05. Mark where the conditional edge, tool node and compilation statement disappear. Locate their equivalents inside the factory linked from S05.
-3. Draw three rows for S10. Record stock at the pause, the balance on resumption and the outcome. Explain the difference between the query count and review entries.
+1. S01, S04 and S05 should yield the same four messages. Cover the last line and identify the message proving that the inventory tool produced 8—`ToolMessage.content` and `tool_call_id` are hand-built in S01 and written by `ToolNode`/`create_agent` later, but the assertion target is the same.
+2. Diff S04 and S05. Mark where the conditional edge, tool node and compilation statement disappear. Locate their equivalents inside the factory linked from S05; `compare_stages.py s04 s05` highlights registration paths when the message sequence matches.
+3. Draw three rows for S10. Record stock at the pause, the balance on resumption and the outcome. Explain the difference between the query count and review entries; on resume with the same `thread_id` a node may run from the top—trust checkpoint messages and `interrupt` decisions, not an imagined frozen tool subprocess.
+4. Read S07 with S08: the first classifies whether errors return to the model, the second short-circuits side effects in a handler. S06 sits between S05 and S07 to pair parallel receipts with request ids instead of deduplicating by tool name in a dict.
 
 ## Default and alternate routes
 
@@ -40,3 +43,4 @@ python scripts/trace_lab.py s10
 - For models and tools: read [LC01](langchain/lc01.md) through [LC16](langchain/lc16.md).
 - For scheduling and recovery: read [LG01](langgraph/lg01.md) through [LG17](langgraph/lg17.md).
 - For a working project first: run [S01](agent/s01.md) through [S10](agent/s10.md) and jump to source chapters from the table when a breakpoint is unclear.
+- Review drill: pick any lab, cover “Observed calls and output”, predict the `starts` ranking from the breakpoint table alone, then run `trace_lab.py`; first-entry order may shift across threads but the function set should match (see the debugging page).

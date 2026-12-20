@@ -2,7 +2,7 @@
 
 <a href="https://kele-1.gitbook.io/kele-docs/en/architecture" class="button secondary">English</a>
 
-先认包，再认一次 `invoke` 穿过的模块。版本与 commit 见[附录 · 调试与版本](debugging.md)。
+先认包，再认一次 `invoke` 穿过的模块。版本与 commit 见[附录 · 调试与版本](debugging.md)。本书不是 API 大全：每条线都用固定 PyPI 版本里的实现当教材，实验可离线跑，断点地图里的 GitHub 链接锁在同一个 commit 上，避免你对着最新 main 却对不上文中的行号。
 
 ## 默认阅读路线
 
@@ -13,6 +13,8 @@
 
 Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架内部如何实现」。重叠机制以源码章为准，应用章用对照链接跳转。
 
+若你已经在业务里用了 `create_agent`，仍建议先跑完 S01–S05：前三站把消息与工具协议拆到你能徒手 assert 的程度，S04–S05 把手写 `StateGraph` 和工厂并排，这样读 LC11/LC16 时你知道「缺的是哪一段注册代码」。纯源码线读者若跳过应用线，遇到 `ToolMessage.tool_call_id` 或 `interrupt` 恢复时容易把「图行为」和「消息形状」混在一起——时间线表里的「对照阅读」列就是为此准备的跳转索引，不必按表顺序通读 LC/LG 全书。
+
 ## 包结构
 
 | 包 | 你常进的目录 | 负责什么 |
@@ -22,6 +24,8 @@ Agent 线回答「怎么拼出可运行智能体」；LC / LG 线回答「框架
 | `langgraph` | `graph/`、`pregel/`、`channels/`、`types.py` | StateGraph 编译、Pregel 调度、通道、interrupt |
 | `langgraph-checkpoint` | `checkpoint/base/`、`checkpoint/memory/` | Checkpoint 结构与 saver |
 | `langgraph-prebuilt` | `prebuilt/tool_node.py` | `ToolNode`、`ToolRuntime` |
+
+`langchain_core` 与具体厂商适配器解耦：LC 章从 `Runnable` 与 `BaseChatModel` 起讲，不绑定 OpenAI SDK。`langchain` 包在 v1 里把智能体工厂收敛到 `agents/factory.py`，middleware 与 HITL 挂在同目录。`langgraph` 负责「有状态、可恢复」的执行核：编译产物是 `Pregel`，不是神秘的 runtime 单例；checkpoint 在独立包里，所以读 LG13/LG17 时要同时打开 `langgraph-checkpoint` 与 `types.py` 里的 `interrupt`。预置 `ToolNode` 故意放在 prebuilt：应用线 S04 起用的节点实现与核心调度分离，方便你对照「图编排」和「工具执行」两个断点集。
 
 ## 一次 invoke 的主调用链
 
@@ -57,16 +61,17 @@ StateGraph.compile
          checkpointer.put  (per durability)
 ```
 
-## 三条线如何叠在一起
+上面三棵 ASCII 树刻意抽象：`RunnableSequence` 的一次 `invoke` 只在当前进程内顺序执行；`create_agent` 把模型与工具注册成节点后，一次对外 `invoke` 可能跨多个 super-step（模型 → 工具 → 模型），每一次 super-step 里仍可能再调用 `BaseChatModel.invoke` 或 `ToolNode._execute_tool_sync`。读 trace 时「starts 多 ≠ 调用层数深」，见 [调试与版本](debugging.md) 对 `starts`/`resumes` 的说明；S09/S10 恢复工作流时要数的是业务暂停次数与 checkpoint 写入，而不是单独盯 `resumes` 列。
 
-顾客一句「A7 还有几件？」在代码里会同时经过三类对象，别把它们混成一层 API。
+## 应用线与源码线的衔接点
 
-**LangChain（`langchain_core`）**负责把「可调用单元」说清楚：`RunnableSequence.invoke` 按步传递 Python 值；`assign` / `RunnableParallel` 决定 dict 何时分叉、何时合并；聊天模型把 `list[BaseMessage]` 收成 `PromptValue` 再进适配器。应用章 S01 的手写循环在这里落地——消息形状见 [LC09](langchain/lc09.md)，绑定与回退见 [LC15](langchain/lc15.md)。
+| 你在应用线看到的现象 | 建议首个源码落点 |
+| --- | --- |
+| 空 `content` 仍有工具请求 | LC04（消息进模型）· LC09（工具 invoke 信封） |
+| 图里条件边在模型与工具间来回 | LG04（分支）· LG05（`tools_condition` 同类逻辑） |
+| 同 ID 覆盖 ToolMessage | LG03（消息归并） |
+| 并行两个 stock 调用 | LG06（PUSH/Send）· LC11（工厂发 Send） |
+| `interrupt` 与 `Command(resume=)` | LG08–LG09 · LG17 |
+| 审批后库存不一致 | LG13（checkpoint + 外部状态） |
 
-**LangGraph（`langgraph`）**把「一步里谁跑、谁看得见状态」制度化：`PregelLoop.tick` 选定超步任务，节点写入在 `after_tick` 才进通道；`Send` 与 `branch:to:` 是两套调度词汇，静态边与 `Command.goto` 可以并存（[LG04](langgraph/lg04.md)）。中断与恢复改的是 checkpoint 与 `scratchpad`（[LG09](langgraph/lg09.md)），不是简单 try/except。
-
-**Agent 工厂（`langchain.agents`）**在编译期往图里塞节点：模型节点本质仍是 Runnable，工具节点把 `tool_calls` 摊成任务。S05 与 S04 输出相同四条消息，差别在于条件边和 `ToolNode` 是否手写——对照 [LC16](langchain/lc16.md) 与 [LG06](langgraph/lg06.md) 的 `prepare_next_tasks`。
-
-调试时先答四个问题：**构造期还是 invoke 期？** 管道上的 `|` 不会执行步骤。**`kwargs` 能到第几步？** LC01 规则里只有第一步吃外部关键字。**超步内还是 `after_tick` 之后？** 同超步并发读互不可见（[LG05](langgraph/lg05.md)）。**Channel 还是 dict？** 冲突与空读语义在 [LG14](langgraph/lg14.md) 用对象 API 练过。
-
-读到具体函数时，用各章「断点地图」永久链接跳到固定 commit；`python scripts/check.py` 保证 `~~~src` 与 site-packages 一致。先选路线，再进[时间线](timeline.md)或 [LC01](langchain/lc01.md)。
+读到具体函数时，用各章「断点地图」里的永久链接跳到固定 commit。先完成本页的路线选择，再进入[时间线](timeline.md)或[LC01](langchain/lc01.md)。

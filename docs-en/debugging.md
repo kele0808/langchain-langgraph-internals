@@ -4,7 +4,9 @@
 
 ## Set up
 
-Run from the repository root with Python 3.12 and assertions enabled. Dependency installation requires a connection. The labs use local data and need no model credentials. Disable external tracing if your shell enables it globally.
+Run from the repository root with Python 3.12 and assertions enabled. Dependency installation requires a connection. The labs use local data and need no model credentials. Disable external tracing if your shell enables it globally. `scripts/check.py` runs every lab trace concurrently and compares stdout to each chapter’s fenced text block under “Observed calls and output”—run it locally after changing outputs or breakpoint sets.
+
+When several git worktrees share one machine, one shared venv is fine; `source .venv/bin/activate` from the worktree root before `python labs/...` and `python scripts/check.py`, so paths do not point at another checkout.
 
 ```bash
 git clone https://github.com/kele0808/langchain-langgraph-internals.git
@@ -45,11 +47,9 @@ p repr(input)
 w
 ```
 
-Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on each pass. The lab invokes the chain again for printing.
+Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on each pass. The lab invokes the chain again for printing. For worker threads use a thread-aware debugger with library stepping enabled, or inspect pending writes on the main thread in `after_tick`.
 
-On LangGraph, favor breakpoints on **superstep boundaries**: in `PregelLoop.after_tick` you see every `task.writes` before channels merge; inside a worker you only get that task’s input (LG06 `read` receives `{i, sku}`). Raising concurrency reorders threads, not LG05 channel isolation—if two nodes disagree on `x` within one step, you are probably inspecting before `after_tick`.
-
-Trace numbers mark **first function entry**, not stack depth. Prose may grow, but do not hand-edit `~~~src`; `python scripts/check.py` diffs them against site-packages. After an interrupt resume (LG09), nodes re-enter from the top, so `starts` may exceed one while `resumes` stays zero. Closing a generator iteration (LG12 history) does not add a start, matching the monitoring rules for unconsumed generators.
+From S04 onward you will break more often in `langgraph/prebuilt/tool_node.py` or `langchain/agents/factory.py`. The first `tools_condition` hit usually sees an `AIMessage` with empty `content`; the second sees a `ToolMessage`. If history looks complete inside `model_node` but tools never run, check whether the condition reads only `messages[-1]`.
 
 ## Reading a trace
 
@@ -69,6 +69,8 @@ python scripts/check.py
 ```
 
 The full check compares lab output and counts. First-entry order across threads may vary, so live traces are compared by function. Inspect a debugger stack to establish caller relationships.
+
+When editing docs: `~~~src` blocks must match site-packages byte-for-byte (including `# path Lx-Ly` headers); zh/en link sets and fenced blocks must align; application walkthroughs should cover the same mechanisms without requiring equal length. Change breakpoint table anchor text only—do not alter the commit segment in permanent GitHub links.
 
 ## Source snapshots
 

@@ -2,7 +2,7 @@
 
 <a href="https://kele-1.gitbook.io/kele-docs/architecture" class="button secondary">简体中文</a>
 
-Learn the packages first, then follow one `invoke` across modules. Versions and commits live in the [debugging appendix](debugging.md).
+Learn the packages first, then follow one `invoke` across modules. Versions and commits live in the [debugging appendix](debugging.md). This book is not an API catalog: each track teaches against pinned PyPI builds, labs run offline, and breakpoint tables link to fixed commits so line numbers stay aligned with the text.
 
 ## Default reading path
 
@@ -13,6 +13,8 @@ Learn the packages first, then follow one `invoke` across modules. Versions and 
 
 The agent track answers how to assemble a working agent. The LC / LG tracks answer how the framework implements it. When topics overlap, treat the source chapter as canonical and use cross-links from the application labs.
 
+If you already ship `create_agent` in production, still run S01–S05 first: the early labs reduce messages and tools to assertions you can write by hand; S04–S05 place a hand-built `StateGraph` beside the factory so LC11/LC16 show which registration code you no longer maintain yourself. Readers who skip the application track often mix graph scheduling with message shape when `tool_call_id` or `interrupt` resume appears—the timeline table’s “Read alongside” column is the index into LC/LG; you do not need to read every source chapter in order.
+
 ## Package map
 
 | Package | Directories you will open | Role |
@@ -22,6 +24,8 @@ The agent track answers how to assemble a working agent. The LC / LG tracks answ
 | `langgraph` | `graph/`, `pregel/`, `channels/`, `types.py` | StateGraph compile, Pregel, channels, interrupt |
 | `langgraph-checkpoint` | `checkpoint/base/`, `checkpoint/memory/` | Checkpoint shape and savers |
 | `langgraph-prebuilt` | `prebuilt/tool_node.py` | `ToolNode`, `ToolRuntime` |
+
+`langchain_core` stays vendor-neutral: LC chapters start from `Runnable` and `BaseChatModel`, not a specific SDK. The v1 `langchain` package concentrates the agent factory in `agents/factory.py` with middleware alongside. `langgraph` owns stateful, resumable execution: the compiled artifact is `Pregel`, not a hidden singleton; checkpoints live in their own package, so LG13/LG17 pair `langgraph-checkpoint` with `interrupt` in `types.py`. Prebuilt `ToolNode` sits in `langgraph-prebuilt` so S04 onward can breakpoint “graph orchestration” separately from “tool execution.”
 
 ## One invoke across modules
 
@@ -57,16 +61,17 @@ StateGraph.compile
          checkpointer.put  (per durability)
 ```
 
-## How the three tracks stack
+The three ASCII trees are intentional abstractions: one `RunnableSequence.invoke` runs in-process in order; one outward `create_agent` `invoke` may span several super-steps (model → tools → model), and each super-step may still call `BaseChatModel.invoke` or `ToolNode._execute_tool_sync`. High `starts` in a trace does not mean deep call nesting—see [Debugging and versions](debugging.md). In S09/S10 count business pauses and checkpoint writes, not the `resumes` column alone.
 
-One customer question touches three kinds of objects in code. Keep the layers separate.
+## Application track ↔ source track
 
-**LangChain (`langchain_core`)** defines callable units: `RunnableSequence.invoke` threads plain Python values; `assign` and `RunnableParallel` decide when dicts fork or merge; chat models fold `list[BaseMessage]` into `PromptValue` before an adapter runs. The hand-built loop in S01 lives here—message shapes in [LC09](langchain/lc09.md), binding and fallbacks in [LC15](langchain/lc15.md).
+| Phenomenon in an application lab | First source chapters to open |
+| --- | --- |
+| Empty `content` but tool requests | LC04 · LC09 |
+| Conditional edges between model and tools | LG04 · LG05 |
+| Overwriting a `ToolMessage` by id | LG03 |
+| Parallel stock calls | LG06 · LC11 |
+| `interrupt` and `Command(resume=)` | LG08–LG09 · LG17 |
+| Stock inconsistent after approval | LG13 |
 
-**LangGraph (`langgraph`)** schedules work and visibility per superstep: `PregelLoop.tick` picks tasks, and node writes land in channels only after `after_tick`. `Send` and `branch:to:` are different scheduling verbs; static edges can coexist with `Command.goto` ([LG04](langgraph/lg04.md)). Interrupts change checkpoints and scratchpads ([LG09](langgraph/lg09.md)), not a simple try/except around nodes.
-
-**The agent factory (`langchain.agents`)** registers nodes at compile time. Model nodes remain Runnables; tool nodes expand `tool_calls` into tasks. S05 matches S04’s four messages because the factory recreated conditional edges and `ToolNode`—compare [LC16](langchain/lc16.md) with `prepare_next_tasks` in [LG06](langgraph/lg06.md).
-
-When debugging, ask four questions: **construction or invoke?** Pipes do not run steps. **Which step gets `**kwargs`?** Under LC01 only step zero does. **Inside a superstep or after `after_tick`?** Peer writes stay invisible in one superstep ([LG05](langgraph/lg05.md)). **Channel or dict?** Practice object semantics in [LG14](langgraph/lg14.md).
-
-Use permanent links in each breakpoint table; `python scripts/check.py` keeps `~~~src` byte-identical to site-packages. Pick a route, then [timeline](timeline.md) or [LC01](langchain/lc01.md).
+When you need a concrete function, use the permanent links in each chapter's breakpoint table. Pick a route here, then continue with the [timeline](timeline.md) or [LC01](langchain/lc01.md).
