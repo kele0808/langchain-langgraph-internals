@@ -61,6 +61,30 @@ def check_excerpts(page, key):
         ), (key, rel, "excerpt looks like docstring filler")
 
 
+# Reject quota-padding / meta phrasing that previously leaked into walkthroughs.
+PADDING_PHRASES = (
+    "再补一句",
+    "若行为和摘录不一致",
+    "这一段刻意留长一点",
+    "刻意留长",
+    "本段较长",
+    "凑字",
+    "YES/NO 树",
+    "读摘录时按构造期",
+    "刻意触发摘录里的 raise",
+    "对照断点地图在摘录首次命中行停住",
+    "intentionally long",
+    "word count",
+)
+
+
+def check_prose_quality(text, path):
+    for phrase in PADDING_PHRASES:
+        assert phrase.lower() not in text.lower(), (path, "padding phrase", phrase)
+    # Same sentence pasted back-to-back (common quota-padding bug).
+    assert not re.search(r"([^。\n]{15,120}。)(?:\1)+", text), (path, "repeated consecutive sentence")
+
+
 points = json.loads(read(root / "scripts/points.json"))
 assert set(points) == {p.stem for p in (root / "labs").glob("*.py")}
 assert len(points) >= 36
@@ -87,6 +111,7 @@ for language, space in editions.items():
         assert button == [(base + prefix + route(Path(rel)), label)], path
         if language == "en":
             assert not re.search(r"[\u4e00-\u9fff]", text.replace(">简体中文</a>", "")), path
+        check_prose_quality(text, path)
         if path.stem in points:
             assert ("## Walkthrough" in text) == (language == "en")
             assert ("## 源码推演" in text) == (language == "zh")
