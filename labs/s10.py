@@ -6,6 +6,7 @@ from typing import TypedDict
 from langgraph.graph import END, START, StateGraph
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import Command, interrupt
+from langchain_core.utils.function_calling import convert_to_openai_tool
 
 inventory = {"A7": 8}
 orders = {}
@@ -25,7 +26,9 @@ def stock(sku: str) -> str:
 class Local(FakeMessagesListChatModel):
     def bind_tools(self, tools, **kwargs):
         assert [t.name for t in tools] == ["stock"]
-        return self
+        schemas = [convert_to_openai_tool(item) for item in tools]
+        assert [item["function"]["name"] for item in schemas] == ["stock"]
+        return self.bind(tools=schemas, **kwargs)
 
 
 class Order(TypedDict, total=False):

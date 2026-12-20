@@ -25,6 +25,7 @@ def read(path):
 
 
 def links(text):
+    text = re.sub(r"~~~src\n.*?~~~", "", text, flags=re.S)
     text = re.sub(r"```.*?```", "", text, flags=re.S)
     return re.findall(r"\]\(([^)]+)\)", text)
 
@@ -83,6 +84,10 @@ assert list(books["zh"]) == list(books["en"])
 for key, page in books["zh"].items():
     other = books["en"][key]
     assert set(links(page)) == set(links(other)), key
+    quoted = re.findall(r"~~~src\n.*?~~~", page, re.S)
+    assert quoted == re.findall(r"~~~src\n.*?~~~", other, re.S), key
+    page = re.sub(r"~~~src\n.*?~~~", "", page, flags=re.S)
+    other = re.sub(r"~~~src\n.*?~~~", "", other, flags=re.S)
     assert re.findall(r"```.*?```", page, re.S) == re.findall(r"```.*?```", other, re.S), key
 
 
@@ -92,8 +97,20 @@ def functions(path):
             if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))}
 
 
+def check_excerpt(page, key):
+    blocks = re.findall(r"~~~src\n# (\S+) L(\d+)-L(\d+)\n(.*?)~~~", page, re.S)
+    assert len(blocks) == 1, key
+    rel, start, end, body = blocks[0]
+    lines = read(site / rel).splitlines()
+    expected = "\n".join(lines[int(start) - 1:int(end)]) + "\n"
+    assert body == expected, (key, rel, start, end)
+    assert int(end) - int(start) < 12, key
+
+
 for key, locations in points.items():
     page = books["zh"][key]
+    check_excerpt(page, key)
+    check_excerpt(books["en"][key], key)
     assert re.findall(r"```python\n(.*?)```", page, re.S) == [read(root / "labs" / f"{key}.py")], key
     for edition in books.values():
         chapter = edition[key]

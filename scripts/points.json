@@ -307,6 +307,18 @@
       "name": "_make_tools_to_model_edge.tools_to_model",
       "line": 2224,
       "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L2223-L2253"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._get_bound_model",
+      "line": 1393,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1371-L1512"
+    },
+    {
+      "path": "langchain_core/utils/function_calling.py",
+      "name": "convert_to_openai_tool",
+      "line": 556,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/utils/function_calling.py#L515-L574"
     }
   ],
   "lc12": [
@@ -359,6 +371,18 @@
       "name": "_handle_structured_output_error",
       "line": 668,
       "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L660-L687"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._get_bound_model",
+      "line": 1393,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1371-L1512"
+    },
+    {
+      "path": "langchain_core/utils/function_calling.py",
+      "name": "convert_to_openai_tool",
+      "line": 556,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/utils/function_calling.py#L515-L574"
     }
   ],
   "lg01": [
@@ -715,6 +739,18 @@
       "name": "PregelLoop.after_tick",
       "line": 744,
       "url": "https://github.com/langchain-ai/langgraph/blob/452cf7cd7941c826eac700af27374650198dca13/libs/langgraph/langgraph/pregel/_loop.py#L742-L818"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._get_bound_model",
+      "line": 1393,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1371-L1512"
+    },
+    {
+      "path": "langchain_core/utils/function_calling.py",
+      "name": "convert_to_openai_tool",
+      "line": 556,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/utils/function_calling.py#L515-L574"
     }
   ],
   "s01": [
@@ -863,6 +899,18 @@
       "name": "_make_tools_to_model_edge.tools_to_model",
       "line": 2224,
       "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L2223-L2253"
+    },
+    {
+      "path": "langchain/agents/factory.py",
+      "name": "create_agent._get_bound_model",
+      "line": 1393,
+      "url": "https://github.com/langchain-ai/langchain/blob/10e49245bf80fac129416d3857e21cc03abd7db8/libs/langchain_v1/langchain/agents/factory.py#L1371-L1512"
+    },
+    {
+      "path": "langchain_core/utils/function_calling.py",
+      "name": "convert_to_openai_tool",
+      "line": 556,
+      "url": "https://github.com/langchain-ai/langchain/blob/7f785342578c8a3b0353fdf2fa25438c57c8f84c/libs/core/langchain_core/utils/function_calling.py#L515-L574"
     }
   ],
   "s06": [
