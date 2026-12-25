@@ -4,7 +4,9 @@
 
 ## Set up
 
-Run from the repository root with Python 3.12 and assertions enabled. Dependency installation requires a connection. The labs use local data and need no model credentials. Disable external tracing if your shell enables it globally.
+Run from the repository root with Python 3.12 and assertions enabled. Dependency installation requires a connection. The labs use local data and need no model credentials. Disable external tracing if your shell enables it globally. `scripts/check.py` runs every lab trace concurrently and compares stdout to each chapter’s fenced text block under “Observed calls and output”—run it locally after changing outputs or breakpoint sets.
+
+When several git worktrees share one machine, one shared venv is fine; `source .venv/bin/activate` from the worktree root before `python labs/...` and `python scripts/check.py`, so paths do not point at another checkout.
 
 ```bash
 git clone https://github.com/kele0808/langchain-langgraph-internals.git
@@ -47,6 +49,8 @@ w
 
 Find the loop with `list 3468,3486`, break inside it and watch `i, input_` on each pass. The lab invokes the chain again for printing. For worker threads use a thread-aware debugger with library stepping enabled, or inspect pending writes on the main thread in `after_tick`.
 
+From S04 onward you will break more often in `langgraph/prebuilt/tool_node.py` or `langchain/agents/factory.py`. The first `tools_condition` hit usually sees an `AIMessage` with empty `content`; the second sees a `ToolMessage`. If history looks complete inside `model_node` but tools never run, check whether the condition reads only `messages[-1]`.
+
 ## Reading a trace
 
 `scripts/points.json` stores the target functions, permanent source links and local breakpoints. Python 3.12’s `sys.monitoring` observes the main and worker threads in the interpreter. The script prints lab output first and then summarizes functions in first-entry order. Numbers do not encode call depth. An Extra row marks a function that did not run.
@@ -65,6 +69,8 @@ python scripts/check.py
 ```
 
 The full check compares lab output and counts. First-entry order across threads may vary, so live traces are compared by function. Inspect a debugger stack to establish caller relationships.
+
+When editing docs: `~~~src` blocks must match site-packages byte-for-byte (including `# path Lx-Ly` headers); zh/en link sets and fenced blocks must align; application walkthroughs should cover the same mechanisms without requiring equal length. Change breakpoint table anchor text only—do not alter the commit segment in permanent GitHub links.
 
 ## Source snapshots
 

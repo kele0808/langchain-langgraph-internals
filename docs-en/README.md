@@ -6,9 +6,16 @@
 
 Follow an order for two units through a real agent and a resumable graph. Find out why an empty model reply can trigger work, which component calls Python, and what must survive while a human decides.
 
-[Start reading](langchain/lc01.md) · [Setup](debugging.md) · [Capstone](langgraph/lg13.md)
+[Architecture map](architecture.md) · [Start with S01 for intuition](agent/s01.md) · [Or start with LC01 for source](langchain/lc01.md) · [Appendix · setup](debugging.md)
 
-To build an agent first, follow the [ten-stage timeline](timeline.md) from a [hand-written tool loop](agent/s01.md) to [three approvals competing for stock](agent/s10.md). Each lab runs independently.
+## Default reading path
+
+1. [S01](agent/s01.md) → [S05](agent/s05.md): application track through the tool loop and `create_agent`
+2. [LC01](langchain/lc01.md) → [LC16](langchain/lc16.md): runnables, tools, and agent graph build
+3. [LG01](langgraph/lg01.md) → [LG18](langgraph/lg18.md): state, Pregel, checkpoints, interrupt, and the ReAct prebuilt graph
+4. [S06](agent/s06.md) → [S10](agent/s10.md), closing with [LG13](langgraph/lg13.md)
+
+The agent track answers how to assemble a working agent. The LC / LG tracks answer how the framework implements it. Overlapping topics use in-page cross-links so the same mechanism is not reread without a clear viewpoint. The full mapping lives on the [timeline](timeline.md).
 
 ## First run
 
@@ -65,16 +72,17 @@ Change A7 to B2. The prompt changes but the scripted answer remains eight. LC10 
 | Composition | [LC01](langchain/lc01.md) → [LC02](langchain/lc02.md) → [LC03](langchain/lc03.md) | Trace the input to each step. |
 | Invocation | [LC04](langchain/lc04.md) → [LC05](langchain/lc05.md) → [LC06](langchain/lc06.md) → [LC07](langchain/lc07.md) | Find buffering and duplicate effects. |
 | Data | [LC08](langchain/lc08.md) → [LC09](langchain/lc09.md) → [LC10](langchain/lc10.md) | Separate schema, identity and evidence. |
-| Agents | [LC11](langchain/lc11.md) → [LC12](langchain/lc12.md) → [LC13](langchain/lc13.md) | Explain the next model turn. |
+| Agents | [LC11](langchain/lc11.md) → [LC16](langchain/lc16.md) | Explain graph nodes and the tool loop. |
+| Protocol depth | [LC14](langchain/lc14.md) → [LC15](langchain/lc15.md) | Trace config, branches and fallbacks. |
 
 ## Part II · LangGraph
 
 | Path | Chapters | Checkpoint |
 | --- | --- | --- |
 | State | [LG01](langgraph/lg01.md) → [LG02](langgraph/lg02.md) → [LG03](langgraph/lg03.md) → [LG04](langgraph/lg04.md) | Predict merge and routing outcomes. |
-| Execution | [LG05](langgraph/lg05.md) → [LG06](langgraph/lg06.md) → [LG07](langgraph/lg07.md) | Reconstruct each visible state. |
-| Recovery | [LG08](langgraph/lg08.md) → [LG09](langgraph/lg09.md) → [LG10](langgraph/lg10.md) | Predict which function runs again. |
-| Integration | [LG11](langgraph/lg11.md) → [LG12](langgraph/lg12.md) → [LG13](langgraph/lg13.md) | Build an auditable approval flow. |
+| Execution | [LG05](langgraph/lg05.md) → [LG07](langgraph/lg07.md) · [LG14](langgraph/lg14.md) → [LG15](langgraph/lg15.md) | Reconstruct channels and the main loop. |
+| Recovery | [LG08](langgraph/lg08.md) → [LG10](langgraph/lg10.md) · [LG16](langgraph/lg16.md) → [LG17](langgraph/lg17.md) | Predict checkpoints and resume. |
+| Integration | [LG11](langgraph/lg11.md) → [LG13](langgraph/lg13.md) | Build an auditable approval flow. |
 
 ## Connecting the projects
 
@@ -97,13 +105,13 @@ Change A7 to B2. The prompt changes but the scripted answer remains eight. LC10 
             final state
 ```
 
-On the first pass through LC11, follow messages. Revisit after LG05 and place each change in a scheduler step. In LG13 compare the second model invocation with the second entry into review. Routing drives one, recovery drives the other.
+On the first pass through LC11, follow messages. Revisit after LG05 / LG15 and place each change in a scheduler step beside LC11 / LC16. In LG13 compare the second model invocation with the second entry into review. Routing drives one, recovery drives the other.
 
 ## A repeatable method
 
 1. Predict the value and number of effects.
 2. Run the lab and trace, then choose two breakpoints.
-3. Track the exact line where the representation changes.
+3. Track the exact line where the representation changes. Compare with the chapter excerpts.
 4. Change one condition and update the assertions before comparing with the answer.
 
 Each chapter links to pinned source ranges. The [version map and references](debugging.md) connect five separately released packages.
