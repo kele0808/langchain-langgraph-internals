@@ -4,7 +4,9 @@
 
 ## 把实验跑起来
 
-在项目根目录使用 Python 3.12。脚本需要启用 assert，请勿使用 `-O`。安装依赖需要联网，之后的实验使用本地数据。若你有全局 LangSmith 跟踪设置，请先关闭，以便离线调试。
+在项目根目录使用 Python 3.12。脚本需要启用 assert，请勿使用 `-O`。安装依赖需要联网，之后的实验使用本地数据。若你有全局 LangSmith 跟踪设置，请先关闭，以便离线调试。`scripts/check.py` 会并发跑完全部 lab trace 并与各章「实测调用与输出」里的 text 围栏块逐字比对——改消息输出或断点集合后，应在本机先跑通再提交，避免 CI 才暴露漂移。
+
+如果你在多个 worktree 里分工改文档，每个 worktree 仍共用同一 venv 即可；切目录时记得 `source .venv/bin/activate`，并以该 worktree 根目录执行 `python labs/...` 与 `python scripts/check.py`，不要用相对路径指到别的 checkout。
 
 ```bash
 git clone https://github.com/kele0808/langchain-langgraph-internals.git
@@ -47,6 +49,8 @@ w
 
 然后用 `list 3468,3486` 找到 `for i, step` 行，给循环体下断点，每次继续后打印 `i, input_`。最后一次命中后仍可能再次进入同名函数，因为实验为了输出又调用了一次链。调试 LangGraph 并发节点时，优先用支持多线程的 IDE，关闭「仅调试我的代码」，或在主线程的 `after_tick` 观察所有任务的写入。
 
+Agent 实验（S04 起）更常停在 `langgraph/prebuilt/tool_node.py` 或 `langchain/agents/factory.py`：条件边第一次命中 `tools_condition` 时末条消息往往仍是空 `content` 的 `AIMessage`；第二次命中时末条应是 `ToolMessage`。若你在 `model_node` 里看到完整历史却未进工具，先查条件函数读的是 `messages[-1]` 还是整张表。
+
 ## 如何读追踪结果
 
 `scripts/points.json` 记录每章选择的函数、源码永久链接和本地断点位置。使用 Python 3.12 的 `sys.monitoring` 在同一个解释器内观察主线程和工作线程。脚本先打印实验输出，结束后再按每个函数第一次执行的顺序列出汇总。编号不代表调用深度。标为「延伸」的函数在本次运行中没有命中。
@@ -65,6 +69,8 @@ python scripts/check.py
 ```
 
 全量检查逐项核对实验输出和计数。跨线程的首次进入次序可能不同，因此实际运行按函数名比较。需要判断谁调用了谁时，请在断点查看完整调用栈。
+
+改写文档时：`~~~src` 块必须与 site-packages 逐字一致（含行号头 `# path Lx-Ly`）；中英文除语言按钮外链接集合与围栏集合必须对齐；应用章的中文「源码推演」与英文 Walkthrough 应覆盖同一机制，但不必等长译。只允许在断点地图表格内改锚点文字，不要改 GitHub 永久链接的 commit 段。
 
 ## 固定源码
 

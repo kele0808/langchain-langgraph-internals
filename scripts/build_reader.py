@@ -16,11 +16,18 @@ for prefix, folder in [("", "docs"), ("en-", "docs-en")]:
     for title, rel in chapters:
         path = docs / rel
         key = prefix + path.stem
-        if path.stem == "s01":
-            name = "Agent lab" if prefix else "智能体实验"
+        if path.stem == "architecture":
+            name = "Map" if prefix else "地图"
             links.append(f'<h3 data-prefix="{prefix}">{name}</h3>')
-        if path.stem in ("lc01", "lg01"):
-            name = "01  /  LangChain" if path.stem == "lc01" else "02  /  LangGraph"
+        if path.stem == "lc01":
+            links.append(f'<h3 data-prefix="{prefix}">{"01 / LangChain" if prefix else "01 / LangChain"}</h3>')
+        if path.stem == "lg01":
+            links.append(f'<h3 data-prefix="{prefix}">{"02 / LangGraph" if prefix else "02 / LangGraph"}</h3>')
+        if path.stem == "s01":
+            name = "03 / Agent labs" if prefix else "03 / 智能体实验"
+            links.append(f'<h3 data-prefix="{prefix}">{name}</h3>')
+        if path.stem == "debugging":
+            name = "Appendix" if prefix else "附录"
             links.append(f'<h3 data-prefix="{prefix}">{name}</h3>')
         links.append(f'<a href="#{key}" data-prefix="{prefix}">{escape(title)}</a>')
         pages.append((path, prefix, key))
