@@ -3,13 +3,16 @@ from langchain.agents import create_agent
 from langchain.agents.structured_output import ToolStrategy
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
+from langchain_core.utils.function_calling import convert_to_openai_tool
 
 class Stock(BaseModel):
     count: int = Field(ge=0)
 
 class Script(FakeMessagesListChatModel):
     def bind_tools(self, tools, **kwargs):
-        return self
+        schemas = [convert_to_openai_tool(item) for item in tools]
+        assert [item["function"]["name"] for item in schemas] == ["Stock"]
+        return self.bind(tools=schemas, **kwargs)
 
 def reply(n):
     return AIMessage(content="", tool_calls=[

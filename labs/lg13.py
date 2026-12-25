@@ -6,10 +6,13 @@ from langchain_core.tools import tool
 from langgraph.graph import StateGraph, START, END
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import interrupt, Command
+from langchain_core.utils.function_calling import convert_to_openai_tool
 
 class Script(FakeMessagesListChatModel):
     def bind_tools(self, tools, **kwargs):
-        return self
+        schemas = [convert_to_openai_tool(item) for item in tools]
+        assert [item["function"]["name"] for item in schemas] == ["stock"]
+        return self.bind(tools=schemas, **kwargs)
 
 reads, ledger = [], {}
 

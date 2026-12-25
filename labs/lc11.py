@@ -2,10 +2,13 @@ from langchain.agents import create_agent
 from langchain_core.language_models.fake_chat_models import FakeMessagesListChatModel
 from langchain_core.messages import AIMessage
 from langchain_core.tools import tool
+from langchain_core.utils.function_calling import convert_to_openai_tool
 
 class Script(FakeMessagesListChatModel):
     def bind_tools(self, tools, **kwargs):
-        return self  # replies already contain normalized tool calls
+        schemas = [convert_to_openai_tool(item) for item in tools]
+        assert [item["function"]["name"] for item in schemas] == ["stock"]
+        return self.bind(tools=schemas, **kwargs)
 
 @tool
 def stock(sku: str) -> str:
